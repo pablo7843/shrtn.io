@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SHRTN — SHRTN.io</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "secondary": "#b9c7df",
+        "outline-variant": "#494454",
+        "on-surface-variant": "#cbc3d7",
+        "tertiary-fixed": "#ffdcbb",
+        "secondary-container": "#3c4a5e",
+        "on-primary-container": "#340080",
+        "on-primary-fixed-variant": "#5516be",
+        "on-error": "#690005",
+        "surface": "#0b1326",
+        "surface-container-highest": "#2d3449",
+        "inverse-on-surface": "#283044",
+        "surface-tint": "#d0bcff",
+        "on-secondary-fixed": "#0d1c2e",
+        "inverse-primary": "#6d3bd7",
+        "error": "#ffb4ab",
+        "surface-dim": "#0b1326",
+        "surface-card": "#1E293B",
+        "on-surface": "#dae2fd",
+        "surface-container-low": "#131b2e",
+        "background-deep": "#020617",
+        "tertiary": "#ffb869",
+        "primary-fixed-dim": "#d0bcff",
+        "inverse-surface": "#dae2fd",
+        "on-tertiary": "#482900",
+        "on-error-container": "#ffdad6",
+        "text-muted": "#94A3B8",
+        "primary-fixed": "#e9ddff",
+        "surface-container": "#171f33",
+        "tertiary-fixed-dim": "#ffb869",
+        "border-subtle": "#334155",
+        "background": "#0b1326",
+        "on-primary": "#3c0091",
+        "secondary-fixed": "#d5e3fc",
+        "surface-bright": "#31394d",
+        "primary-container": "#a078ff",
+        "on-primary-fixed": "#23005c",
+        "error-container": "#93000a",
+        "on-secondary-fixed-variant": "#3a485b",
+        "secondary-fixed-dim": "#b9c7df",
+        "surface-container-lowest": "#060e20",
+        "on-tertiary-fixed-variant": "#673d00",
+        "on-tertiary-container": "#3f2300",
+        "surface-container-high": "#222a3d",
+        "primary": "#d0bcff",
+        "on-secondary": "#233144",
+        "outline": "#958ea0",
+        "on-background": "#dae2fd",
+        "surface-variant": "#2d3449",
+        "on-secondary-container": "#abb9d1",
+        "on-tertiary-fixed": "#2c1700",
+        "tertiary-container": "#ca801e"
+      },
+      borderRadius: {
+        DEFAULT: "0.25rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        full: "9999px"
+      },
+      spacing: {
+        "stack-sm": "12px",
+        "gutter": "24px",
+        "base": "8px",
+        "container-max": "1200px",
+        "stack-lg": "48px",
+        "stack-md": "24px",
+        "margin-desktop": "64px"
+      },
+      fontFamily: {
+        "label-sm": ["JetBrains Mono"],
+        "body-lg": ["Geist"],
+        "headline-md": ["Geist"],
+        "headline-lg": ["Geist"],
+        "label-md": ["JetBrains Mono"],
+        "headline-xl": ["Geist"],
+        "body-md": ["Geist"]
+      },
+      fontSize: {
+        "label-sm": ["12px", {lineHeight:"16px", fontWeight:"500"}],
+        "body-lg": ["18px", {lineHeight:"28px", fontWeight:"400"}],
+        "headline-md": ["24px", {lineHeight:"32px", fontWeight:"600"}],
+        "headline-lg": ["32px", {lineHeight:"40px", letterSpacing:"-0.01em", fontWeight:"600"}],
+        "label-md": ["14px", {lineHeight:"20px", fontWeight:"500"}],
+        "headline-xl": ["48px", {lineHeight:"56px", letterSpacing:"-0.02em", fontWeight:"700"}],
+        "body-md": ["16px", {lineHeight:"24px", fontWeight:"400"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+  body {
+    background-color: #020617;
+    color: #dae2fd;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .glass-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+  }
+  .accent-glow-hover:hover {
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.45);
+    transform: translateY(-1px);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #d0bcff 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @keyframes float {
+    0%   { transform: translate(0,0) scale(1); }
+    33%  { transform: translate(5%,10%) scale(1.1); }
+    66%  { transform: translate(-5%,5%) scale(0.9); }
+    100% { transform: translate(0,0) scale(1); }
+  }
+  .ambient-glow { animation: float 20s ease-in-out infinite; }
+  @keyframes slideUpFade {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .animate-entrance {
+    animation: slideUpFade 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
+    opacity: 0;
+  }
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .animate-row {
+    opacity: 0;
+    animation: fadeInUp 0.5s ease forwards;
+  }
+  .bg-mesh {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(139,92,246,0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(139,92,246,0.03) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .table-row-hover:hover {
+    background-color: rgba(139,92,246,0.08) !important;
+    box-shadow: inset 4px 0 0 #8B5CF6;
+  }
+  .custom-scrollbar::-webkit-scrollbar { width:6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background:transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background:#334155; border-radius:10px; }
+
+  /* Barras del gráfico */
+  .chart-bar-inner {
+    transition: height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    height: 0%;
+  }
+  .chart-bar-wrap:hover .chart-bar-inner { filter: brightness(1.15); }
+  .chart-bar-wrap:hover .chart-count { color: #d0bcff; }
+
+  /* Animación de entrada del result card */
+  @keyframes resultAppear {
+    from { opacity:0; transform:translateY(12px) scale(0.98); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+  }
+  .result-appear { animation: resultAppear 0.45s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+  /* Avatar de perfil */
+  .profile-avatar-ring {
+    background: linear-gradient(135deg, #8B5CF6, #a78bfa);
+    padding: 2px;
+    border-radius: 9999px;
+  }
+
+  /* Language toggle active state */
+  .lang-btn-active {
+    background-color: #8B5CF6;
+    color: #ffffff;
+  }
+  .lang-btn-inactive {
+    color: #94A3B8;
+  }
+  .lang-btn-inactive:hover {
+    color: #dae2fd;
+  }
+</style>
+</head>
+<body class="font-body-md text-body-md">
+<div class="bg-mesh"></div>
+
+<!-- ── NAV ───────────────────────────────────────────── -->
+<nav class="bg-surface/80 backdrop-blur-md w-full top-0 border-b border-border-subtle z-50 sticky">
+  <div class="flex justify-between items-center px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+    <div class="flex items-center gap-gutter">
+      <span class="text-headline-md font-headline-md font-bold text-primary tracking-tight cursor-pointer" onclick="showView('dashboard')">SHRTN.io</span>
+      <div class="hidden md:flex items-center gap-stack-md">
+        <a id="nav-dashboard" class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md cursor-pointer" onclick="showView('dashboard')" data-i18n="nav.dashboard">Dashboard</a>
+        <a id="nav-mylinks" class="text-text-muted hover:text-on-surface transition-colors font-body-md text-body-md cursor-pointer" onclick="showView('mylinks')" data-i18n="nav.mylinks">My Links</a>
+        <a id="nav-profile" class="text-text-muted hover:text-on-surface transition-colors font-body-md text-body-md cursor-pointer" onclick="showView('profile')" data-i18n="nav.profile">Perfil</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-stack-md">
+      <!-- Language toggle -->
+      <div class="hidden md:flex items-center rounded-lg overflow-hidden border border-border-subtle text-label-sm font-label-sm">
+        <button id="lang-es" onclick="setLanguage('es')" class="px-2.5 py-1 transition-all lang-btn-active">ES</button>
+        <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 transition-all lang-btn-inactive">EN</button>
+      </div>
+      <!-- API status -->
+      <div class="flex items-center gap-2 text-label-sm font-label-sm text-text-muted">
+        <span id="status-dot-wrap" class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+          <span id="status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-green-400"></span>
+        </span>
+        <span id="status-text" class="hidden md:inline" data-i18n="nav.api.live">API LIVE</span>
+      </div>
+      <!-- Usuario autenticado -->
+      <div id="user-info" class="hidden items-center gap-3">
+        <button id="user-email-display" onclick="showView('profile')" class="text-label-sm font-label-sm text-text-muted hidden md:inline truncate max-w-[160px] hover:text-primary transition-colors cursor-pointer"></button>
+        <button onclick="logout()" class="text-label-sm font-label-sm text-text-muted hover:text-on-surface border border-border-subtle px-3 py-1.5 rounded-lg transition-all hover:border-primary" data-i18n="nav.logout">
+          Salir
+        </button>
+      </div>
+      <button class="bg-[#8B5CF6] text-white px-6 py-2 rounded-xl font-bold active:scale-95 transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] text-label-md font-label-md" onclick="focusShortener()" data-i18n="nav.newlink">
+        New Link
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MODAL: AUTENTICACIÓN ──────────────────────────────── -->
+<div id="auth-modal" class="fixed inset-0 z-[400] flex items-center justify-center" style="background:rgba(2,6,23,0.97);backdrop-filter:blur(20px)">
+  <div class="w-full max-w-md mx-4">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <h1 class="text-headline-md font-headline-md font-bold text-primary mb-1">SHRTN.io</h1>
+      <p class="text-text-muted text-label-sm font-label-sm" data-i18n="auth.tagline">Inicia sesión para gestionar tus links</p>
+    </div>
+
+    <div class="glass-card rounded-2xl overflow-hidden" style="box-shadow:0 0 60px rgba(139,92,246,0.18)">
+      <!-- Tabs -->
+      <div class="flex border-b border-border-subtle">
+        <button id="tab-login-btn" class="flex-1 py-4 text-label-md font-label-md font-bold text-primary border-b-2 border-primary transition-all" onclick="switchAuthTab('login')" data-i18n="auth.tab.login">
+          Iniciar sesión
+        </button>
+        <button id="tab-register-btn" class="flex-1 py-4 text-label-md font-label-md text-text-muted hover:text-on-surface transition-all" onclick="switchAuthTab('register')" data-i18n="auth.tab.register">
+          Crear cuenta
+        </button>
+      </div>
+
+      <!-- Login form -->
+      <div id="form-login" class="p-8 space-y-4">
+        <div class="relative group">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[20px] transition-colors">mail</span>
+          <input id="login-email" type="email" autocomplete="email"
+            class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+            data-i18n-placeholder="auth.placeholder.email"/>
+        </div>
+        <div class="relative group">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[20px] transition-colors">lock</span>
+          <input id="login-password" type="password" autocomplete="current-password"
+            class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+            data-i18n-placeholder="auth.placeholder.password"/>
+        </div>
+        <div id="login-error" class="hidden text-error text-label-sm font-label-sm px-1"></div>
+        <button onclick="doLogin()" id="login-btn"
+          class="w-full py-4 bg-[#8B5CF6] text-white font-bold rounded-xl transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] active:scale-[0.99] text-body-md"
+          data-i18n="auth.btn.login">
+          Iniciar sesión
+        </button>
+      </div>
+
+      <!-- Register form -->
+      <div id="form-register" class="p-8 space-y-3 hidden">
+        <div class="relative group">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[20px] transition-colors">badge</span>
+          <input id="register-username" type="text" autocomplete="username" maxlength="20"
+            class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+            data-i18n-placeholder="auth.placeholder.username"/>
+        </div>
+        <div class="relative group">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[20px] transition-colors">mail</span>
+          <input id="register-email" type="email" autocomplete="email"
+            class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+            data-i18n-placeholder="auth.placeholder.email"/>
+        </div>
+        <div class="relative group">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[20px] transition-colors">lock</span>
+          <input id="register-password" type="password" autocomplete="new-password"
+            class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+            data-i18n-placeholder="auth.placeholder.newpassword"/>
+        </div>
+        <div class="relative group">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[20px] transition-colors">lock_reset</span>
+          <input id="register-confirm" type="password" autocomplete="new-password"
+            class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+            data-i18n-placeholder="auth.placeholder.confirm"/>
+        </div>
+        <!-- Indicador de fuerza de contraseña -->
+        <div id="pwd-strength-bar" class="hidden space-y-1">
+          <div class="flex gap-1">
+            <div id="ps1" class="h-1 flex-1 rounded-full bg-border-subtle transition-all"></div>
+            <div id="ps2" class="h-1 flex-1 rounded-full bg-border-subtle transition-all"></div>
+            <div id="ps3" class="h-1 flex-1 rounded-full bg-border-subtle transition-all"></div>
+            <div id="ps4" class="h-1 flex-1 rounded-full bg-border-subtle transition-all"></div>
+          </div>
+          <p id="pwd-strength-label" class="text-[11px] font-label-sm text-text-muted"></p>
+        </div>
+        <div id="register-error" class="hidden text-error text-label-sm font-label-sm px-1"></div>
+        <button onclick="doRegister()" id="register-btn"
+          class="w-full py-4 bg-[#8B5CF6] text-white font-bold rounded-xl transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] active:scale-[0.99] text-body-md"
+          data-i18n="auth.btn.register">
+          Crear cuenta
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW: DASHBOARD ───────────────────────────────── -->
+<div id="view-dashboard">
+  <main class="min-h-screen relative pb-20">
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+      <div class="ambient-glow absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-primary/10 rounded-full blur-[120px]"></div>
+      <div class="ambient-glow absolute bottom-[-5%] right-[-5%] w-[50%] h-[50%] bg-tertiary-container/5 rounded-full blur-[100px]" style="animation-delay:-5s"></div>
+    </div>
+
+    <!-- Hero -->
+    <section class="max-w-container-max mx-auto px-margin-desktop pt-32 pb-16 flex flex-col items-center text-center">
+      <h1 class="font-headline-xl text-headline-xl mb-stack-md max-w-3xl animate-entrance" style="animation-delay:0.1s">
+        <span data-i18n="dash.hero.title">Optimiza tus links con</span> <span class="gradient-text" data-i18n="dash.hero.accent">precisión</span>
+      </h1>
+      <p class="text-text-muted text-body-lg font-body-lg mb-stack-lg max-w-xl animate-entrance" style="animation-delay:0.2s" data-i18n="dash.hero.subtitle">
+        El acortador de URLs más avanzado para desarrolladores y equipos de alto rendimiento.
+      </p>
+
+      <!-- Input card -->
+      <div class="w-full max-w-3xl glass-card p-6 rounded-3xl shadow-2xl space-y-4 animate-entrance" style="animation-delay:0.3s">
+        <div class="relative group">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted transition-colors group-focus-within:text-primary text-[20px]">link</span>
+          <input id="long-url" class="w-full pl-12 pr-36 py-5 bg-surface-container-lowest border border-border-subtle rounded-2xl text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-on-surface" type="text"
+            data-i18n-placeholder="dash.input.url"/>
+          <button id="shorten-btn" class="absolute right-2 top-2 bottom-2 bg-[#8B5CF6] text-white font-bold px-8 rounded-xl active:scale-95 transition-all hover:bg-primary-container accent-glow-hover shadow-lg font-label-md text-label-md" onclick="shortenUrl()" data-i18n="dash.btn.shorten">
+            Acortar
+          </button>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="flex-1 relative group">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[18px]">edit</span>
+            <input id="custom-code" class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-border-subtle rounded-xl text-label-md focus:outline-none focus:border-primary transition-all text-on-surface font-label-md" type="text"
+              data-i18n-placeholder="dash.input.customcode"/>
+          </div>
+          <div class="flex items-center gap-2 text-text-muted text-label-sm font-label-sm flex-shrink-0">
+            <span class="material-symbols-outlined text-[18px]">security</span>
+            <span data-i18n="dash.label.hashing">Hashing seguro</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result card -->
+      <div id="result-container" class="hidden w-full max-w-3xl mt-stack-md">
+        <div id="result-card" class="glass-card rounded-2xl overflow-hidden" style="border-color:rgba(139,92,246,0.3);background:rgba(139,92,246,0.04)">
+          <!-- Header -->
+          <div class="flex items-center justify-between px-5 py-3 border-b" style="border-color:rgba(139,92,246,0.15)">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" style="color:#4ade80">check_circle</span>
+              <span class="text-label-sm font-label-sm uppercase tracking-wider" style="color:#4ade80" data-i18n="result.created">Link creado</span>
+            </div>
+            <span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[10px] font-label-sm uppercase tracking-wider" data-i18n="result.active">Activo</span>
+          </div>
+          <!-- URL -->
+          <div class="px-5 py-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-[20px] flex-shrink-0">link</span>
+            <a id="short-url-text" class="text-body-md font-bold text-primary hover:underline break-all flex-1 font-label-md" href="#" target="_blank"></a>
+          </div>
+          <!-- Actions -->
+          <div class="px-5 pb-4 flex flex-wrap gap-3">
+            <button id="copy-btn" onclick="copyToClipboard()"
+              class="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border-subtle bg-surface-container-high hover:bg-surface-variant transition-all font-label-md text-label-md flex-shrink-0">
+              <span id="copy-icon" class="material-symbols-outlined text-[18px]">content_copy</span>
+              <span id="copy-text" data-i18n="result.copy">Copiar link</span>
+            </button>
+            <button id="view-stats-btn"
+              class="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-primary/30 text-primary hover:bg-primary/10 transition-all font-label-md text-label-md flex-shrink-0">
+              <span class="material-symbols-outlined text-[18px]">query_stats</span>
+              <span data-i18n="result.viewstats">Ver estadísticas</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div id="error-container" class="hidden w-full max-w-3xl mt-4">
+        <div class="glass-card p-4 rounded-xl" style="border-color:rgba(255,180,171,0.3);background:rgba(255,180,171,0.05)">
+          <p id="error-text" class="text-error font-label-md text-label-md"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats + Chart -->
+    <section class="max-w-container-max mx-auto px-margin-desktop pb-stack-lg">
+      <!-- Summary cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-gutter">
+        <div class="glass-card p-6 rounded-2xl animate-entrance" style="animation-delay:0.35s">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-text-muted text-label-sm font-label-sm uppercase tracking-wider" data-i18n="stat.activeurls">URLs activas</span>
+            <span class="material-symbols-outlined text-primary text-[20px]">link</span>
+          </div>
+          <div id="stat-total" class="text-headline-lg font-bold text-on-surface">—</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl animate-entrance" style="animation-delay:0.4s">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-text-muted text-label-sm font-label-sm uppercase tracking-wider" data-i18n="stat.totalclicks">Clics totales</span>
+            <span class="material-symbols-outlined text-tertiary text-[20px]">ads_click</span>
+          </div>
+          <div id="stat-clicks" class="text-headline-lg font-bold text-on-surface">—</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl animate-entrance" style="animation-delay:0.45s">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-text-muted text-label-sm font-label-sm uppercase tracking-wider" data-i18n="stat.toplink">Top link</span>
+            <span class="material-symbols-outlined text-tertiary text-[20px]">emoji_events</span>
+          </div>
+          <div id="stat-top" class="text-headline-md font-bold text-primary truncate font-label-md">—</div>
+        </div>
+      </div>
+
+      <!-- Chart + Activity grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <!-- Traffic chart -->
+        <div class="glass-card p-6 rounded-2xl col-span-2 relative overflow-hidden animate-entrance" style="animation-delay:0.4s">
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-5">
+              <div>
+                <h3 class="text-headline-md font-bold mb-1" data-i18n="chart.title">Tráfico de links</h3>
+                <p class="text-text-muted text-body-md" data-i18n="chart.subtitle">Top 6 links por clics</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span id="chart-top-label" class="hidden text-[11px] font-label-sm text-text-muted"></span>
+                <span class="text-primary font-label-sm bg-primary/10 px-3 py-1 rounded-full flex items-center gap-1">
+                  <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                  </span>
+                  <span data-i18n="chart.live">Live</span>
+                </span>
+              </div>
+            </div>
+            <!-- Chart wrapper con eje Y -->
+            <div class="flex gap-2" style="height: 220px;">
+              <!-- Eje Y -->
+              <div id="chart-yaxis" class="flex flex-col justify-between pb-7 flex-shrink-0 text-right" style="width:32px">
+                <span class="text-[9px] text-text-muted font-label-sm leading-none">—</span>
+                <span class="text-[9px] text-text-muted font-label-sm leading-none">—</span>
+                <span class="text-[9px] text-text-muted font-label-sm leading-none">—</span>
+                <span class="text-[9px] text-text-muted font-label-sm leading-none">0</span>
+              </div>
+              <!-- Área del gráfico -->
+              <div id="traffic-chart" class="flex-1 relative">
+                <div class="flex items-center justify-center h-full text-text-muted text-label-sm font-label-sm" data-i18n="loading">Cargando...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent activity -->
+        <div class="glass-card p-6 rounded-2xl flex flex-col animate-entrance" style="animation-delay:0.5s">
+          <h3 class="text-headline-md font-bold mb-4" data-i18n="activity.title">Actividad reciente</h3>
+          <div id="recent-activity" class="flex-1 space-y-3 overflow-y-auto custom-scrollbar">
+            <div class="text-text-muted text-label-sm font-label-sm text-center py-4" data-i18n="loading">Cargando...</div>
+          </div>
+          <button class="w-full mt-6 py-3 border border-border-subtle rounded-xl text-text-muted font-label-md text-label-md hover:text-on-surface hover:border-primary hover:bg-surface-container-high transition-all" onclick="showView('mylinks')" data-i18n="activity.viewhistory">
+            Ver historial completo
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ── VIEW: MY LINKS ────────────────────────────────── -->
+<div id="view-mylinks" class="hidden">
+  <main class="min-h-screen pt-stack-lg pb-stack-lg px-margin-desktop max-w-container-max mx-auto">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md mb-stack-lg">
+      <div>
+        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2" data-i18n="mylinks.title">My Links</h1>
+        <p class="text-text-muted font-body-md" data-i18n="mylinks.subtitle">Gestiona y analiza tus URLs acortadas de alto rendimiento.</p>
+      </div>
+      <div class="relative w-full md:w-96 group">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors">search</span>
+        <input id="search-input" class="w-full bg-surface-container-lowest border border-border-subtle rounded-xl py-3 pl-12 pr-4 text-on-surface focus:outline-none focus:border-primary transition-all focus:ring-2 focus:ring-primary/10" type="text"
+          data-i18n-placeholder="mylinks.search"/>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="glass-card rounded-xl overflow-hidden mb-stack-lg">
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-border-subtle bg-surface-container-low/50">
+              <th class="px-6 py-4 font-label-md text-label-md text-text-muted uppercase tracking-wider" data-i18n="mylinks.th.original">URL original</th>
+              <th class="px-6 py-4 font-label-md text-label-md text-text-muted uppercase tracking-wider" data-i18n="mylinks.th.code">Short Code</th>
+              <th class="px-6 py-4 font-label-md text-label-md text-text-muted uppercase tracking-wider" data-i18n="mylinks.th.created">Creada</th>
+              <th class="px-6 py-4 font-label-md text-label-md text-text-muted uppercase tracking-wider" data-i18n="mylinks.th.clicks">Clics</th>
+              <th class="px-6 py-4 font-label-md text-label-md text-text-muted uppercase tracking-wider text-right" data-i18n="mylinks.th.actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="links-tbody" class="divide-y divide-border-subtle/30">
+            <tr><td colspan="5" class="px-6 py-10 text-center text-text-muted font-label-sm">
+              <span class="material-symbols-outlined text-[20px] mr-2" style="animation:spin 1s linear infinite;display:inline-block">progress_activity</span><span data-i18n="loading">Cargando...</span>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-6 py-4 bg-surface-container-low/30 border-t border-border-subtle flex items-center justify-between">
+        <span id="table-count" class="text-text-muted text-sm font-label-sm">—</span>
+        <div class="flex gap-2">
+          <button class="p-2 border border-border-subtle rounded-lg text-text-muted hover:bg-surface-variant/50 disabled:opacity-50" disabled>
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button class="p-2 border border-border-subtle rounded-lg text-text-muted hover:bg-surface-variant/50">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+      <div class="glass-card p-6 rounded-xl flex items-start gap-4">
+        <div class="p-3 bg-primary/10 rounded-lg flex-shrink-0">
+          <span class="material-symbols-outlined text-primary">terminal</span>
+        </div>
+        <div>
+          <h3 class="text-on-surface font-headline-md mb-2" data-i18n="mylinks.api.title">Developer API</h3>
+          <p class="text-text-muted text-sm mb-4" data-i18n="mylinks.api.desc">Integra el servicio directamente en tus aplicaciones con nuestra API REST.</p>
+          <div class="flex gap-4">
+            <a href="/docs" target="_blank" class="text-primary font-bold text-sm hover:underline flex items-center gap-1">
+              <span data-i18n="mylinks.api.swagger">Documentación</span> <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+            <a href="/redoc" target="_blank" class="text-on-surface/70 hover:text-on-surface font-bold text-sm transition-colors" data-i18n="mylinks.api.redoc">ReDoc</a>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card p-6 rounded-xl flex items-start gap-4">
+        <div class="p-3 bg-tertiary/10 rounded-lg flex-shrink-0">
+          <span class="material-symbols-outlined text-tertiary">query_stats</span>
+        </div>
+        <div>
+          <h3 class="text-on-surface font-headline-md mb-2" data-i18n="mylinks.perf.title">Rendimiento global</h3>
+          <p id="perf-text" class="text-text-muted text-sm mb-4" data-i18n="mylinks.perf.loading">Cargando estadísticas...</p>
+          <button class="text-tertiary font-bold text-sm hover:underline flex items-center gap-1" onclick="showView('dashboard')">
+            <span data-i18n="mylinks.perf.cta">Ver Dashboard</span> <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ── VIEW: PERFIL ─────────────────────────────────────── -->
+<div id="view-profile" class="hidden">
+  <main class="min-h-screen pt-stack-lg pb-stack-lg px-gutter md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Header -->
+    <div class="mb-stack-lg animate-entrance" style="animation-delay:0.05s">
+      <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2" data-i18n="profile.title">Mi Perfil</h1>
+      <p class="text-text-muted font-body-md" data-i18n="profile.subtitle">Gestiona tu cuenta y preferencias.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+
+      <!-- Columna izquierda -->
+      <div class="space-y-gutter">
+
+        <!-- Tarjeta de usuario -->
+        <div class="glass-card rounded-xl overflow-hidden animate-entrance" style="animation-delay:0.1s">
+          <div class="p-6">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="profile-avatar-ring flex-shrink-0">
+                <div id="profile-avatar" class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-headline-md font-bold text-primary select-none">?</div>
+              </div>
+              <div class="min-w-0">
+                <p id="profile-username-display" class="text-headline-md font-bold text-on-surface truncate">—</p>
+                <p id="profile-email-display" class="text-text-muted text-label-md font-label-md truncate">—</p>
+              </div>
+            </div>
+            <div class="space-y-3 border-t border-border-subtle pt-4">
+              <div class="flex justify-between items-center">
+                <span class="text-text-muted text-label-sm font-label-sm uppercase tracking-wider" data-i18n="profile.since">Miembro desde</span>
+                <span id="profile-since" class="text-on-surface text-label-md font-label-md font-bold">—</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-text-muted text-label-sm font-label-sm uppercase tracking-wider" data-i18n="profile.accountid">ID de cuenta</span>
+                <span id="profile-id" class="text-text-muted text-label-sm font-label-sm">#—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats del usuario -->
+        <div class="glass-card rounded-xl p-6 animate-entrance" style="animation-delay:0.15s">
+          <h3 class="text-headline-md font-bold mb-4" data-i18n="profile.yourstats">Tus estadísticas</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-surface-container-low rounded-xl p-4 border border-border-subtle">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-text-muted text-label-sm font-label-sm uppercase tracking-wider" data-i18n="profile.stat.links">Links</span>
+                <span class="material-symbols-outlined text-primary text-[18px]">link</span>
+              </div>
+              <p id="profile-stat-links" class="text-headline-lg font-bold text-primary">—</p>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-4 border border-border-subtle">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-text-muted text-label-sm font-label-sm uppercase tracking-wider" data-i18n="profile.stat.clicks">Clics</span>
+                <span class="material-symbols-outlined text-tertiary text-[18px]">ads_click</span>
+              </div>
+              <p id="profile-stat-clicks" class="text-headline-lg font-bold text-tertiary">—</p>
+            </div>
+          </div>
+          <div id="profile-top-link-wrap" class="hidden mt-3 bg-surface-container-low rounded-xl p-4 border border-border-subtle">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-text-muted text-label-sm font-label-sm uppercase tracking-wider" data-i18n="profile.stat.toplink">Top link</span>
+              <span class="material-symbols-outlined text-[#ffb869] text-[18px]">emoji_events</span>
+            </div>
+            <p id="profile-top-link" class="text-primary font-label-md font-bold truncate">—</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Columna derecha: formularios -->
+      <div class="space-y-gutter">
+
+        <!-- Editar perfil -->
+        <div class="glass-card rounded-xl overflow-hidden animate-entrance" style="animation-delay:0.2s">
+          <div class="px-6 py-4 border-b border-border-subtle flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-[20px]">manage_accounts</span>
+            <h3 class="text-on-surface font-bold" data-i18n="profile.edit.title">Editar perfil</h3>
+          </div>
+          <div class="p-6 space-y-4">
+            <div>
+              <label class="block text-label-sm font-label-sm text-text-muted uppercase tracking-wider mb-2" data-i18n="profile.edit.username">Username</label>
+              <div class="relative group">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[18px] transition-colors">badge</span>
+                <input id="edit-username" type="text" maxlength="20" autocomplete="username"
+                  class="w-full pl-11 pr-4 py-3 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all font-label-md"/>
+              </div>
+            </div>
+            <div id="profile-edit-error" class="hidden text-error text-label-sm font-label-sm"></div>
+            <div id="profile-edit-success" class="hidden text-label-sm font-label-sm" style="color:#4ade80"></div>
+            <button onclick="updateProfile()" id="profile-edit-btn"
+              class="w-full py-3 bg-[#8B5CF6] text-white font-bold rounded-xl transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] active:scale-[0.99] font-label-md text-label-md"
+              data-i18n="profile.edit.save">
+              Guardar cambios
+            </button>
+          </div>
+        </div>
+
+        <!-- Cambiar contraseña -->
+        <div class="glass-card rounded-xl overflow-hidden animate-entrance" style="animation-delay:0.25s">
+          <div class="px-6 py-4 border-b border-border-subtle flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-[20px]">lock_reset</span>
+            <h3 class="text-on-surface font-bold" data-i18n="profile.pwd.title">Cambiar contraseña</h3>
+          </div>
+          <div class="p-6 space-y-4">
+            <div class="relative group">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[18px] transition-colors">lock</span>
+              <input id="pwd-current" type="password" autocomplete="current-password"
+                class="w-full pl-11 pr-4 py-3 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                data-i18n-placeholder="profile.pwd.current"/>
+            </div>
+            <div class="relative group">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[18px] transition-colors">lock_open</span>
+              <input id="pwd-new" type="password" autocomplete="new-password"
+                class="w-full pl-11 pr-4 py-3 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                data-i18n-placeholder="auth.placeholder.newpassword"/>
+            </div>
+            <div class="relative group">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary text-[18px] transition-colors">lock_open</span>
+              <input id="pwd-confirm" type="password" autocomplete="new-password"
+                class="w-full pl-11 pr-4 py-3 bg-surface-container-lowest border border-border-subtle rounded-xl text-on-surface text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                data-i18n-placeholder="profile.pwd.confirm"/>
+            </div>
+            <div id="pwd-change-error" class="hidden text-error text-label-sm font-label-sm"></div>
+            <div id="pwd-change-success" class="hidden text-label-sm font-label-sm" style="color:#4ade80"></div>
+            <button onclick="changePassword()" id="pwd-change-btn"
+              class="w-full py-3 bg-[#8B5CF6] text-white font-bold rounded-xl transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] active:scale-[0.99] font-label-md text-label-md"
+              data-i18n="profile.pwd.btn">
+              Cambiar contraseña
+            </button>
+          </div>
+        </div>
+
+        <!-- Zona de peligro -->
+        <div class="glass-card rounded-xl overflow-hidden animate-entrance" style="animation-delay:0.3s;border-color:rgba(248,113,113,0.2)">
+          <div class="px-6 py-4 border-b flex items-center gap-3" style="border-color:rgba(248,113,113,0.15)">
+            <span class="material-symbols-outlined text-error text-[20px]">warning</span>
+            <h3 class="text-on-surface font-bold" data-i18n="profile.danger.title">Zona de peligro</h3>
+          </div>
+          <div class="p-6">
+            <p class="text-text-muted text-sm mb-4" data-i18n="profile.danger.desc">Cerrar sesión eliminará tu token local. Tus links seguirán activos.</p>
+            <button onclick="logout()"
+              class="flex items-center gap-2 px-5 py-2.5 rounded-xl border text-error transition-all hover:bg-error/10 font-label-md text-label-md"
+              style="border-color:rgba(248,113,113,0.4)">
+              <span class="material-symbols-outlined text-[18px]">logout</span>
+              <span data-i18n="profile.danger.btn">Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ── STATS MODAL ───────────────────────────────────── -->
+<div id="stats-modal" class="fixed inset-0 z-[200] hidden items-center justify-center" style="background:rgba(2,6,23,0.82);backdrop-filter:blur(12px)">
+  <div class="glass-card rounded-2xl w-full max-w-lg mx-4 max-h-[85vh] overflow-y-auto custom-scrollbar" style="box-shadow:0 0 50px rgba(139,92,246,0.15)">
+    <div class="flex items-center justify-between p-6 border-b border-border-subtle">
+      <div>
+        <p class="text-text-muted text-label-sm font-label-sm uppercase tracking-wider mb-1" data-i18n="modal.stats.title">Estadísticas</p>
+        <p id="modal-code-title" class="text-headline-md font-bold text-primary font-label-md"></p>
+      </div>
+      <button class="p-2 rounded-xl border border-border-subtle text-text-muted hover:text-on-surface hover:border-primary transition-all" onclick="closeStatsModal()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="modal-body" class="p-6">
+      <div class="flex items-center justify-center py-8 text-text-muted font-label-sm" data-i18n="loading">Cargando...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer class="bg-surface-container-lowest w-full py-stack-lg border-t border-border-subtle">
+  <div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto gap-stack-md">
+    <div class="flex flex-col items-center md:items-start gap-2">
+      <span class="font-label-md text-label-md font-bold text-on-surface">SHRTN.io</span>
+      <span class="font-label-sm text-label-sm text-text-muted" data-i18n="footer.copy">© 2024 SHRTN.io. Precision Link Management.</span>
+    </div>
+    <div class="flex gap-stack-md">
+      <a class="font-label-sm text-label-sm text-text-muted hover:text-primary transition-colors" href="/docs" target="_blank" data-i18n="footer.apidocs">API Docs</a>
+      <a class="font-label-sm text-label-sm text-text-muted hover:text-primary transition-colors" href="#" data-i18n="footer.privacy">Privacidad</a>
+      <a class="font-label-sm text-label-sm text-text-muted hover:text-primary transition-colors" href="#" data-i18n="footer.terms">Términos</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const API = 'http://127.0.0.1:8000';
+  let allUrls = [];
+  let currentView = 'dashboard';
+
+  // ── I18N ───────────────────────────────────────────
+  let currentLang = localStorage.getItem('lang') || 'es';
+
+  const TR = {
+    es: {
+      // Nav
+      'nav.dashboard': 'Dashboard',
+      'nav.mylinks': 'My Links',
+      'nav.profile': 'Perfil',
+      'nav.logout': 'Salir',
+      'nav.newlink': 'New Link',
+      'nav.api.live': 'API LIVE',
+      'nav.api.offline': 'API OFFLINE',
+      'nav.api.connecting': 'CONECTANDO...',
+
+      // Auth modal
+      'auth.tagline': 'Inicia sesión para gestionar tus links',
+      'auth.tab.login': 'Iniciar sesión',
+      'auth.tab.register': 'Crear cuenta',
+      'auth.placeholder.email': 'tu@email.com',
+      'auth.placeholder.password': 'Contraseña',
+      'auth.placeholder.username': 'username (3-20 chars, sin espacios)',
+      'auth.placeholder.newpassword': 'Contraseña (mín. 8 chars + 1 número)',
+      'auth.placeholder.confirm': 'Confirmar contraseña',
+      'auth.btn.login': 'Iniciar sesión',
+      'auth.btn.register': 'Crear cuenta',
+      'auth.btn.login.loading': 'Entrando...',
+      'auth.btn.register.loading': 'Creando cuenta...',
+
+      // Password strength
+      'pwd.strength.1': 'Muy débil',
+      'pwd.strength.2': 'Débil',
+      'pwd.strength.3': 'Aceptable',
+      'pwd.strength.4': 'Fuerte',
+
+      // Dashboard hero
+      'dash.hero.title': 'Optimiza tus links con',
+      'dash.hero.accent': 'precisión',
+      'dash.hero.subtitle': 'El acortador de URLs más avanzado para desarrolladores y equipos de alto rendimiento.',
+      'dash.input.url': 'Pega tu URL larga aquí...',
+      'dash.input.customcode': 'Código personalizado (opcional)',
+      'dash.label.hashing': 'Hashing seguro',
+      'dash.btn.shorten': 'Acortar',
+      'dash.btn.shorten.loading': 'Acortando...',
+
+      // Result card
+      'result.created': 'Link creado',
+      'result.active': 'Activo',
+      'result.copy': 'Copiar link',
+      'result.copied': '¡Copiado!',
+      'result.viewstats': 'Ver estadísticas',
+
+      // Stat cards
+      'stat.activeurls': 'URLs activas',
+      'stat.totalclicks': 'Clics totales',
+      'stat.toplink': 'Top link',
+
+      // Chart
+      'chart.title': 'Tráfico de links',
+      'chart.subtitle': 'Top 6 links por clics',
+      'chart.live': 'Live',
+      'chart.empty': 'Crea tu primer link para ver estadísticas',
+
+      // Activity
+      'activity.title': 'Actividad reciente',
+      'activity.viewhistory': 'Ver historial completo',
+      'activity.empty': 'Sin actividad aún',
+      'activity.active': '↑ activo',
+      'activity.new': 'nuevo',
+
+      // My Links
+      'mylinks.title': 'My Links',
+      'mylinks.subtitle': 'Gestiona y analiza tus URLs acortadas de alto rendimiento.',
+      'mylinks.search': 'Filtrar por nombre o keyword...',
+      'mylinks.th.original': 'URL original',
+      'mylinks.th.code': 'Short Code',
+      'mylinks.th.created': 'Creada',
+      'mylinks.th.clicks': 'Clics',
+      'mylinks.th.actions': 'Acciones',
+      'mylinks.empty': 'Aún no hay URLs. ¡Crea la primera en el Dashboard!',
+      'mylinks.loading': 'Cargando...',
+      'mylinks.error': '✗ No se pudo conectar con la API',
+      'mylinks.count': (n) => `${n} links activos`,
+      'mylinks.perf.stat': (n) => `Tus links acumulan ${n.toLocaleString()} clics en total.`,
+      'mylinks.refresh': 'Actualizar',
+      'mylinks.api.title': 'Developer API',
+      'mylinks.api.desc': 'Integra el servicio directamente en tus aplicaciones con nuestra API REST.',
+      'mylinks.api.swagger': 'Swagger UI →',
+      'mylinks.api.redoc': 'ReDoc',
+      'mylinks.perf.title': 'Rendimiento global',
+      'mylinks.perf.loading': 'Cargando estadísticas...',
+      'mylinks.perf.cta': 'Ver Dashboard',
+
+      // Profile
+      'profile.title': 'Mi Perfil',
+      'profile.subtitle': 'Gestiona tu cuenta y preferencias.',
+      'profile.since': 'Miembro desde',
+      'profile.accountid': 'ID de cuenta',
+      'profile.yourstats': 'Tus estadísticas',
+      'profile.stat.links': 'Links',
+      'profile.stat.clicks': 'Clics',
+      'profile.stat.toplink': 'Top link',
+      'profile.edit.title': 'Editar perfil',
+      'profile.edit.username': 'Username',
+      'profile.edit.save': 'Guardar cambios',
+      'profile.edit.save.loading': 'Guardando...',
+      'profile.edit.success': '✓ Perfil actualizado correctamente',
+      'profile.pwd.title': 'Cambiar contraseña',
+      'profile.pwd.current': 'Contraseña actual',
+      'profile.pwd.confirm': 'Confirmar nueva contraseña',
+      'profile.pwd.btn': 'Cambiar contraseña',
+      'profile.pwd.btn.loading': 'Cambiando...',
+      'profile.pwd.success': '✓ Contraseña cambiada correctamente',
+      'profile.danger.title': 'Zona de peligro',
+      'profile.danger.desc': 'Cerrar sesión eliminará tu token local. Tus links seguirán activos.',
+      'profile.danger.btn': 'Cerrar sesión',
+
+      // Stats modal
+      'modal.stats.title': 'Estadísticas',
+      'modal.stats.clicks': 'Clics',
+      'modal.stats.created': 'Creada',
+      'modal.stats.status': 'Estado',
+      'modal.stats.active': 'ACTIVA',
+      'modal.stats.inactive': 'INACTIVA',
+      'modal.stats.original': 'URL original',
+      'modal.stats.recent': (n) => `Últimos ${n} clics`,
+      'modal.stats.noclicks': 'Sin clics todavía',
+      'modal.stats.error': '✗ Error cargando estadísticas',
+
+      // Footer
+      'footer.copy': '© 2024 SHRTN.io. Precision Link Management.',
+      'footer.apidocs': 'API Docs',
+      'footer.privacy': 'Privacidad',
+      'footer.terms': 'Términos',
+
+      // Validation
+      'val.username.required': 'El username es obligatorio',
+      'val.username.length': 'El username debe tener entre 3 y 20 caracteres',
+      'val.username.chars': 'Solo letras, números y guiones bajos',
+      'val.email.required': 'El email es obligatorio',
+      'val.email.invalid': 'Email inválido',
+      'val.password.required': 'La contraseña es obligatoria',
+      'val.password.length': 'Mínimo 8 caracteres',
+      'val.password.letter': 'Debe contener al menos una letra',
+      'val.password.number': 'Debe contener al menos un número',
+      'val.password.match': 'Las contraseñas no coinciden',
+      'val.username.empty': 'El username no puede estar vacío',
+      'val.username.format': 'Username: 3-20 chars, solo letras, números y _',
+      'val.password.current': 'Introduce tu contraseña actual',
+
+      // Confirm dialogs
+      'confirm.delete': (code) => `¿Eliminar /${code}?`,
+      'confirm.delete.error': 'Error al eliminar: ',
+
+      // Session expired
+      'session.expired': 'Sesión expirada. Inicia sesión de nuevo.',
+
+      // Copied in table
+      'table.copied': '¡Copiado!',
+
+      // Generic
+      'loading': 'Cargando...',
+    },
+    en: {
+      // Nav
+      'nav.dashboard': 'Dashboard',
+      'nav.mylinks': 'My Links',
+      'nav.profile': 'Profile',
+      'nav.logout': 'Sign out',
+      'nav.newlink': 'New Link',
+      'nav.api.live': 'API LIVE',
+      'nav.api.offline': 'API OFFLINE',
+      'nav.api.connecting': 'CONNECTING...',
+
+      // Auth modal
+      'auth.tagline': 'Sign in to manage your links',
+      'auth.tab.login': 'Sign in',
+      'auth.tab.register': 'Create account',
+      'auth.placeholder.email': 'you@email.com',
+      'auth.placeholder.password': 'Password',
+      'auth.placeholder.username': 'username (3-20 chars, no spaces)',
+      'auth.placeholder.newpassword': 'Password (min. 8 chars + 1 number)',
+      'auth.placeholder.confirm': 'Confirm password',
+      'auth.btn.login': 'Sign in',
+      'auth.btn.register': 'Create account',
+      'auth.btn.login.loading': 'Signing in...',
+      'auth.btn.register.loading': 'Creating account...',
+
+      // Password strength
+      'pwd.strength.1': 'Very weak',
+      'pwd.strength.2': 'Weak',
+      'pwd.strength.3': 'Fair',
+      'pwd.strength.4': 'Strong',
+
+      // Dashboard hero
+      'dash.hero.title': 'Optimize your links with',
+      'dash.hero.accent': 'precision',
+      'dash.hero.subtitle': 'The most advanced URL shortener for developers and high-performance teams.',
+      'dash.input.url': 'Paste your long URL here...',
+      'dash.input.customcode': 'Custom code (optional)',
+      'dash.label.hashing': 'Secure hashing',
+      'dash.btn.shorten': 'Shorten',
+      'dash.btn.shorten.loading': 'Shortening...',
+
+      // Result card
+      'result.created': 'Link created',
+      'result.active': 'Active',
+      'result.copy': 'Copy link',
+      'result.copied': 'Copied!',
+      'result.viewstats': 'View stats',
+
+      // Stat cards
+      'stat.activeurls': 'Active URLs',
+      'stat.totalclicks': 'Total clicks',
+      'stat.toplink': 'Top link',
+
+      // Chart
+      'chart.title': 'Link traffic',
+      'chart.subtitle': 'Top 6 links by clicks',
+      'chart.live': 'Live',
+      'chart.empty': 'Create your first link to see stats',
+
+      // Activity
+      'activity.title': 'Recent activity',
+      'activity.viewhistory': 'View full history',
+      'activity.empty': 'No activity yet',
+      'activity.active': '↑ active',
+      'activity.new': 'new',
+
+      // My Links
+      'mylinks.title': 'My Links',
+      'mylinks.subtitle': 'Manage and analyze your shortened URLs.',
+      'mylinks.search': 'Filter by name or keyword...',
+      'mylinks.th.original': 'Original URL',
+      'mylinks.th.code': 'Short Code',
+      'mylinks.th.created': 'Created',
+      'mylinks.th.clicks': 'Clicks',
+      'mylinks.th.actions': 'Actions',
+      'mylinks.empty': 'No URLs yet. Create the first one in the Dashboard!',
+      'mylinks.loading': 'Loading...',
+      'mylinks.error': '✗ Could not connect to the API',
+      'mylinks.count': (n) => `${n} active links`,
+      'mylinks.perf.stat': (n) => `Your links have accumulated ${n.toLocaleString()} clicks in total.`,
+      'mylinks.refresh': 'Refresh',
+      'mylinks.api.title': 'Developer API',
+      'mylinks.api.desc': 'Integrate the service directly into your applications with our REST API.',
+      'mylinks.api.swagger': 'Swagger UI →',
+      'mylinks.api.redoc': 'ReDoc',
+      'mylinks.perf.title': 'Global performance',
+      'mylinks.perf.loading': 'Loading stats...',
+      'mylinks.perf.cta': 'View Dashboard',
+
+      // Profile
+      'profile.title': 'My Profile',
+      'profile.subtitle': 'Manage your account and preferences.',
+      'profile.since': 'Member since',
+      'profile.accountid': 'Account ID',
+      'profile.yourstats': 'Your stats',
+      'profile.stat.links': 'Links',
+      'profile.stat.clicks': 'Clicks',
+      'profile.stat.toplink': 'Top link',
+      'profile.edit.title': 'Edit profile',
+      'profile.edit.username': 'Username',
+      'profile.edit.save': 'Save changes',
+      'profile.edit.save.loading': 'Saving...',
+      'profile.edit.success': '✓ Profile updated successfully',
+      'profile.pwd.title': 'Change password',
+      'profile.pwd.current': 'Current password',
+      'profile.pwd.confirm': 'Confirm new password',
+      'profile.pwd.btn': 'Change password',
+      'profile.pwd.btn.loading': 'Changing...',
+      'profile.pwd.success': '✓ Password changed successfully',
+      'profile.danger.title': 'Danger zone',
+      'profile.danger.desc': 'Signing out will remove your local token. Your links will remain active.',
+      'profile.danger.btn': 'Sign out',
+
+      // Stats modal
+      'modal.stats.title': 'Statistics',
+      'modal.stats.clicks': 'Clicks',
+      'modal.stats.created': 'Created',
+      'modal.stats.status': 'Status',
+      'modal.stats.active': 'ACTIVE',
+      'modal.stats.inactive': 'INACTIVE',
+      'modal.stats.original': 'Original URL',
+      'modal.stats.recent': (n) => `Last ${n} clicks`,
+      'modal.stats.noclicks': 'No clicks yet',
+      'modal.stats.error': '✗ Error loading statistics',
+
+      // Footer
+      'footer.copy': '© 2024 SHRTN.io. Precision Link Management.',
+      'footer.apidocs': 'API Docs',
+      'footer.privacy': 'Privacy',
+      'footer.terms': 'Terms',
+
+      // Validation
+      'val.username.required': 'Username is required',
+      'val.username.length': 'Username must be between 3 and 20 characters',
+      'val.username.chars': 'Only letters, numbers and underscores',
+      'val.email.required': 'Email is required',
+      'val.email.invalid': 'Invalid email',
+      'val.password.required': 'Password is required',
+      'val.password.length': 'Minimum 8 characters',
+      'val.password.letter': 'Must contain at least one letter',
+      'val.password.number': 'Must contain at least one number',
+      'val.password.match': 'Passwords do not match',
+      'val.username.empty': 'Username cannot be empty',
+      'val.username.format': 'Username: 3-20 chars, letters, numbers and _ only',
+      'val.password.current': 'Enter your current password',
+
+      // Confirm dialogs
+      'confirm.delete': (code) => `Delete /${code}?`,
+      'confirm.delete.error': 'Error deleting: ',
+
+      // Session expired
+      'session.expired': 'Session expired. Please sign in again.',
+
+      // Copied in table
+      'table.copied': 'Copied!',
+
+      // Generic
+      'loading': 'Loading...',
+    }
+  };
+
+  function t(key, ...args) {
+    const dict = TR[currentLang] || TR.es;
+    const fallback = TR.es;
+    let val = dict[key];
+    if (val === undefined) val = fallback[key];
+    if (val === undefined) return key;
+    if (typeof val === 'function') return val(...args);
+    return val;
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = currentLang;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      el.textContent = t(key);
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      el.placeholder = t(key);
+    });
+
+    // Update language toggle buttons
+    const btnEs = document.getElementById('lang-es');
+    const btnEn = document.getElementById('lang-en');
+    if (btnEs && btnEn) {
+      if (currentLang === 'es') {
+        btnEs.className = 'px-2.5 py-1 transition-all lang-btn-active';
+        btnEn.className = 'px-2.5 py-1 transition-all lang-btn-inactive';
+      } else {
+        btnEn.className = 'px-2.5 py-1 transition-all lang-btn-active';
+        btnEs.className = 'px-2.5 py-1 transition-all lang-btn-inactive';
+      }
+    }
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('lang', lang);
+    applyI18n();
+
+    // Re-render dynamic content for the current view
+    if (currentView === 'dashboard' && allUrls.length > 0) {
+      renderTrafficChart(allUrls);
+      renderRecentActivity(allUrls);
+    }
+    if (currentView === 'mylinks') {
+      loadMyLinks();
+    }
+    if (currentView === 'profile') {
+      loadProfile();
+    }
+
+    // Update status text based on last known state
+    checkStatus();
+  }
+
+  // ── AUTH ───────────────────────────────────────────
+  function getToken() { return localStorage.getItem('token'); }
+  function getUserDisplay() { return localStorage.getItem('user_display') || ''; }
+
+  // Wrapper fetch: añade Authorization header y maneja 401 automáticamente
+  async function apiCall(url, options = {}) {
+    const token = getToken();
+    const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+    const res = await fetch(url, { ...options, headers });
+    if (res.status === 401) {
+      localStorage.clear();
+      showAuthModal();
+      throw new Error(t('session.expired'));
+    }
+    return res;
+  }
+
+  function showAuthModal() {
+    document.getElementById('auth-modal').classList.remove('hidden');
+    document.getElementById('auth-modal').classList.add('flex');
+    document.getElementById('user-info').classList.add('hidden');
+    document.getElementById('user-info').classList.remove('flex');
+  }
+
+  function hideAuthModal() {
+    document.getElementById('auth-modal').classList.add('hidden');
+    document.getElementById('auth-modal').classList.remove('flex');
+    document.getElementById('user-info').classList.remove('hidden');
+    document.getElementById('user-info').classList.add('flex');
+    document.getElementById('user-email-display').textContent = getUserDisplay();
+  }
+
+  function switchAuthTab(tab) {
+    const isLogin = tab === 'login';
+    document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+    document.getElementById('form-register').classList.toggle('hidden', isLogin);
+    const btnLogin = document.getElementById('tab-login-btn');
+    const btnReg   = document.getElementById('tab-register-btn');
+    if (isLogin) {
+      btnLogin.classList.add('text-primary','font-bold','border-b-2','border-primary');
+      btnLogin.classList.remove('text-text-muted');
+      btnReg.classList.remove('text-primary','font-bold','border-b-2','border-primary');
+      btnReg.classList.add('text-text-muted');
+    } else {
+      btnReg.classList.add('text-primary','font-bold','border-b-2','border-primary');
+      btnReg.classList.remove('text-text-muted');
+      btnLogin.classList.remove('text-primary','font-bold','border-b-2','border-primary');
+      btnLogin.classList.add('text-text-muted');
+    }
+  }
+
+  // ── Validación cliente ──────────────────────────────
+  function validateUsername(v) {
+    if (!v) return t('val.username.required');
+    if (v.length < 3 || v.length > 20) return t('val.username.length');
+    if (!/^[a-zA-Z0-9_]+$/.test(v)) return t('val.username.chars');
+    return null;
+  }
+
+  function validateEmail(v) {
+    if (!v) return t('val.email.required');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return t('val.email.invalid');
+    return null;
+  }
+
+  function validatePassword(v) {
+    if (!v) return t('val.password.required');
+    if (v.length < 8) return t('val.password.length');
+    if (!/[A-Za-z]/.test(v)) return t('val.password.letter');
+    if (!/[0-9]/.test(v)) return t('val.password.number');
+    return null;
+  }
+
+  // Indicador de fuerza de contraseña
+  function updatePasswordStrength(pwd) {
+    const bar = document.getElementById('pwd-strength-bar');
+    const label = document.getElementById('pwd-strength-label');
+    if (!pwd) { bar.classList.add('hidden'); return; }
+    bar.classList.remove('hidden');
+
+    let score = 0;
+    if (pwd.length >= 8)  score++;
+    if (pwd.length >= 12) score++;
+    if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+    // Normalize to 1-4
+    const level = Math.min(4, Math.max(1, Math.ceil(score / 5 * 4)));
+
+    const colors = ['bg-red-500','bg-orange-400','bg-yellow-400','bg-green-400'];
+    const labelKeys = ['pwd.strength.1','pwd.strength.2','pwd.strength.3','pwd.strength.4'];
+    ['ps1','ps2','ps3','ps4'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.className = `h-1 flex-1 rounded-full transition-all ${i < level ? colors[level-1] : 'bg-border-subtle'}`;
+    });
+    label.textContent = t(labelKeys[level - 1]);
+    label.style.color = ['#f87171','#fb923c','#facc15','#4ade80'][level - 1];
+  }
+
+  document.getElementById('register-password').addEventListener('input', e => {
+    updatePasswordStrength(e.target.value);
+  });
+
+  async function doLogin() {
+    const email    = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    const errEl    = document.getElementById('login-error');
+    const btn      = document.getElementById('login-btn');
+
+    errEl.classList.add('hidden');
+    const emailErr = validateEmail(email);
+    if (emailErr) { errEl.textContent = emailErr; errEl.classList.remove('hidden'); return; }
+
+    btn.disabled = true;
+    btn.textContent = t('auth.btn.login.loading');
+    try {
+      const res  = await fetch(`${API}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Error al iniciar sesión');
+      localStorage.setItem('token', data.access_token);
+      localStorage.setItem('user_display', email);
+      hideAuthModal();
+      loadDashboardData();
+    } catch (e) {
+      errEl.textContent = e.message;
+      errEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = t('auth.btn.login');
+    }
+  }
+
+  async function doRegister() {
+    const username = document.getElementById('register-username').value.trim();
+    const email    = document.getElementById('register-email').value.trim();
+    const password = document.getElementById('register-password').value;
+    const confirm  = document.getElementById('register-confirm').value;
+    const errEl    = document.getElementById('register-error');
+    const btn      = document.getElementById('register-btn');
+
+    errEl.classList.add('hidden');
+
+    const usernameErr = validateUsername(username);
+    if (usernameErr) { errEl.textContent = usernameErr; errEl.classList.remove('hidden'); return; }
+    const emailErr = validateEmail(email);
+    if (emailErr) { errEl.textContent = emailErr; errEl.classList.remove('hidden'); return; }
+    const pwdErr = validatePassword(password);
+    if (pwdErr) { errEl.textContent = pwdErr; errEl.classList.remove('hidden'); return; }
+    if (password !== confirm) { errEl.textContent = t('val.password.match'); errEl.classList.remove('hidden'); return; }
+
+    btn.disabled = true;
+    btn.textContent = t('auth.btn.register.loading');
+    try {
+      const res  = await fetch(`${API}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, email, password, confirm_password: confirm })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Error al crear cuenta');
+      localStorage.setItem('token', data.access_token);
+      localStorage.setItem('user_display', `@${username}`);
+      hideAuthModal();
+      loadDashboardData();
+    } catch (e) {
+      errEl.textContent = e.message;
+      errEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = t('auth.btn.register');
+    }
+  }
+
+  function logout() {
+    localStorage.clear();
+    // Restore lang preference (was cleared by localStorage.clear())
+    localStorage.setItem('lang', currentLang);
+    allUrls = [];
+    showAuthModal();
+    switchAuthTab('login');
+  }
+
+  // Enter key en forms de auth
+  document.getElementById('login-password').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('register-confirm').addEventListener('keydown', e => { if (e.key === 'Enter') doRegister(); });
+
+  // ── VIEW SWITCHING ─────────────────────────────────
+  const NAV_IDS = ['nav-dashboard', 'nav-mylinks', 'nav-profile'];
+  const VIEW_IDS = ['view-dashboard', 'view-mylinks', 'view-profile'];
+
+  function showView(name) {
+    currentView = name;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    VIEW_IDS.forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById(`view-${name}`).classList.remove('hidden');
+
+    NAV_IDS.forEach(id => {
+      document.getElementById(id).classList.remove('text-primary','font-bold','border-b-2','border-primary');
+      document.getElementById(id).classList.add('text-text-muted');
+    });
+    const active = document.getElementById(`nav-${name}`);
+    if (active) {
+      active.classList.add('text-primary','font-bold','border-b-2','border-primary');
+      active.classList.remove('text-text-muted');
+    }
+
+    if (name === 'mylinks') loadMyLinks();
+    if (name === 'profile') loadProfile();
+  }
+
+  function focusShortener() {
+    if (currentView !== 'dashboard') showView('dashboard');
+    setTimeout(() => document.getElementById('long-url').focus(), 80);
+  }
+
+  // ── API STATUS ─────────────────────────────────────
+  async function checkStatus() {
+    const wrap = document.getElementById('status-dot-wrap');
+    const text = document.getElementById('status-text');
+    try {
+      await fetch(`${API}/`);
+      wrap.innerHTML = `<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-400"></span>`;
+      text.textContent = t('nav.api.live');
+    } catch {
+      wrap.innerHTML = `<span class="relative inline-flex rounded-full h-2 w-2 bg-red-400"></span>`;
+      text.textContent = t('nav.api.offline');
+    }
+  }
+
+  // ── SHORTEN URL ────────────────────────────────────
+  async function shortenUrl() {
+    const urlInput  = document.getElementById('long-url');
+    const codeInput = document.getElementById('custom-code');
+    const btn       = document.getElementById('shorten-btn');
+    const resultBox = document.getElementById('result-container');
+    const errorBox  = document.getElementById('error-container');
+
+    if (!urlInput.value.trim()) {
+      urlInput.classList.add('ring-2','ring-error','border-error');
+      setTimeout(() => urlInput.classList.remove('ring-2','ring-error','border-error'), 1500);
+      return;
+    }
+    resultBox.classList.add('hidden');
+    errorBox.classList.add('hidden');
+    btn.disabled = true;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[16px] mr-1" style="animation:spin 0.6s linear infinite;display:inline-block">progress_activity</span>${t('dash.btn.shorten.loading')}`;
+
+    const body = { original_url: urlInput.value.trim() };
+    if (codeInput.value.trim()) body.custom_code = codeInput.value.trim();
+
+    try {
+      const res  = await apiCall(`${API}/urls`, { method: 'POST', body: JSON.stringify(body) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || `Error ${res.status}`);
+
+      const shortUrl = `${API}/${data.short_code}`;
+      const link = document.getElementById('short-url-text');
+      link.href = shortUrl;
+      link.textContent = shortUrl;
+      link.dataset.url = shortUrl;
+      document.getElementById('view-stats-btn').onclick = () => openStatsModal(data.short_code);
+
+      // Mostrar con animación de entrada
+      resultBox.classList.remove('hidden');
+      const card = document.getElementById('result-card');
+      card.classList.remove('result-appear');
+      void card.offsetWidth; // forzar reflow para reiniciar animación
+      card.classList.add('result-appear');
+
+      urlInput.value = '';
+      codeInput.value = '';
+      loadDashboardData();
+    } catch (err) {
+      document.getElementById('error-text').textContent = `✗ ${err.message}`;
+      errorBox.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = t('dash.btn.shorten');
+    }
+  }
+
+  function copyToClipboard() {
+    const url   = document.getElementById('short-url-text').dataset.url || document.getElementById('short-url-text').textContent;
+    const btn   = document.getElementById('copy-btn');
+    const icon  = document.getElementById('copy-icon');
+    const label = document.getElementById('copy-text');
+    navigator.clipboard.writeText(url);
+    btn.classList.add('bg-green-500/20','border-green-500','text-green-400');
+    icon.innerText  = 'check_circle';
+    label.innerText = t('result.copied');
+    setTimeout(() => {
+      btn.classList.remove('bg-green-500/20','border-green-500','text-green-400');
+      icon.innerText  = 'content_copy';
+      label.innerText = t('result.copy');
+    }, 2000);
+  }
+
+  // ── DASHBOARD DATA ─────────────────────────────────
+  async function loadDashboardData() {
+    try {
+      const res = await apiCall(`${API}/urls?limit=50`);
+      allUrls = await res.json();
+      const total  = allUrls.length;
+      const clicks = allUrls.reduce((s,u) => s + u.total_clicks, 0);
+      const top    = allUrls.reduce((b,u) => u.total_clicks > (b?.total_clicks ?? -1) ? u : b, null);
+      document.getElementById('stat-total').textContent  = total;
+      document.getElementById('stat-clicks').textContent = clicks.toLocaleString();
+      document.getElementById('stat-top').textContent    = top ? `/${top.short_code}` : '—';
+      renderTrafficChart(allUrls);
+      renderRecentActivity(allUrls);
+    } catch {
+      ['stat-total','stat-clicks','stat-top'].forEach(id => document.getElementById(id).textContent = '—');
+    }
+  }
+
+  function renderTrafficChart(urls) {
+    const container = document.getElementById('traffic-chart');
+
+    if (!urls.length) {
+      container.innerHTML = `
+        <div class="flex flex-col items-center justify-center h-full gap-3 text-text-muted">
+          <span class="material-symbols-outlined text-[40px] opacity-20">bar_chart</span>
+          <span class="text-label-sm font-label-sm">${t('chart.empty')}</span>
+        </div>`;
+      return;
+    }
+
+    // Ordenar por clics desc, tomar top 6
+    const top6 = [...urls].sort((a,b) => b.total_clicks - a.total_clicks).slice(0, 6);
+    const max  = Math.max(...top6.map(u => u.total_clicks), 1);
+
+    // ── Eje Y: 4 niveles ─────────────────────────────
+    const ySteps = [1, 0.75, 0.5, 0.25];
+    const yAxis  = document.getElementById('chart-yaxis');
+    yAxis.innerHTML = ySteps.map(s => {
+      const val = Math.round(max * s);
+      return `<span class="text-[9px] text-text-muted font-label-sm leading-none">${val >= 1000 ? (val/1000).toFixed(1)+'k' : val}</span>`;
+    }).join('') + `<span class="text-[9px] text-text-muted font-label-sm leading-none">0</span>`;
+
+    // Etiqueta del top link en el header
+    const topEl = document.getElementById('chart-top-label');
+    topEl.textContent = `🏆 /${top6[0].short_code} — ${top6[0].total_clicks} ${t('stat.totalclicks').toLowerCase()}`;
+    topEl.classList.remove('hidden');
+
+    // ── Líneas de referencia horizontales ────────────
+    const gridLines = [0.25, 0.5, 0.75, 1].map(s =>
+      `<div class="absolute w-full border-t pointer-events-none"
+            style="bottom: calc(${s * 100}% + 28px); border-color: rgba(51,65,85,0.4); border-style: dashed;"></div>`
+    ).join('');
+
+    // ── Barras ────────────────────────────────────────
+    const bars = top6.map((u, i) => {
+      const rawPct = u.total_clicks / max;
+      const pct    = Math.max(0.03, rawPct);
+      const isTop  = i === 0;
+
+      const opacity  = isTop ? 1 : Math.max(0.18, 0.7 - i * 0.1);
+      const opacityT = isTop ? 0.75 : Math.max(0.08, 0.45 - i * 0.07);
+      const grad = `linear-gradient(to top, rgba(139,92,246,${opacity}), rgba(168,139,255,${opacityT}))`;
+      const glow = isTop
+        ? 'box-shadow: 0 0 22px rgba(139,92,246,0.8), 0 -4px 16px rgba(139,92,246,0.4);'
+        : '';
+      const delay = i * 80;
+
+      return `
+        <div class="chart-bar-wrap flex-1 flex flex-col items-center justify-end cursor-pointer select-none"
+             style="height: calc(100% - 28px); padding-bottom: 0"
+             onclick="openStatsModal('${u.short_code}')"
+             title="/${u.short_code}: ${u.total_clicks} ${t('stat.totalclicks').toLowerCase()}">
+
+          <!-- Count label -->
+          <span class="chart-count text-[10px] font-bold mb-1 font-label-sm transition-colors duration-200
+                        ${isTop ? 'text-primary' : 'text-text-muted'}">
+            ${u.total_clicks}
+          </span>
+
+          <!-- Bar container (grows from bottom) -->
+          <div class="w-full flex items-end" style="flex:1; min-height:0">
+            <div class="chart-bar-inner w-full rounded-t-lg relative overflow-hidden"
+                 style="transition-delay: ${delay}ms; width:100%"
+                 data-target="${(pct * 100).toFixed(1)}%">
+              <!-- Relleno con gradiente -->
+              <div class="absolute inset-0 rounded-t-lg"
+                   style="background:${grad}; ${glow}"></div>
+              <!-- Highlight superior -->
+              ${isTop ? `<div class="absolute top-0 left-0 right-0 h-[3px] rounded-t-lg"
+                              style="background: rgba(210,185,255,0.6)"></div>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    // ── Etiquetas eje X ───────────────────────────────
+    const xLabels = top6.map((u, i) =>
+      `<div class="flex-1 text-center pt-1">
+         <span class="text-[9px] font-label-sm truncate block
+                       ${i === 0 ? 'text-primary font-bold' : 'text-text-muted'}">
+           /${u.short_code}
+         </span>
+       </div>`
+    ).join('');
+
+    // ── Montar HTML ────────────────────────────────────
+    container.innerHTML = `
+      <div class="relative h-full flex flex-col">
+        <!-- Líneas de referencia -->
+        <div class="absolute inset-0 pointer-events-none" style="bottom:28px; top:0">${gridLines}</div>
+        <!-- Barras -->
+        <div class="flex gap-2 flex-1 items-end px-1" style="padding-bottom:0">
+          ${bars}
+        </div>
+        <!-- Eje X -->
+        <div class="flex gap-2 px-1" style="height:28px">
+          ${xLabels}
+        </div>
+      </div>`;
+
+    // ── Animar al siguiente frame ──
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      container.querySelectorAll('.chart-bar-inner').forEach(bar => {
+        bar.style.height = bar.dataset.target;
+      });
+    }));
+  }
+
+  function renderRecentActivity(urls) {
+    const el = document.getElementById('recent-activity');
+    if (!urls.length) {
+      el.innerHTML = `<div class="text-text-muted text-label-sm font-label-sm text-center py-4">${t('activity.empty')}</div>`;
+      return;
+    }
+    el.innerHTML = [...urls].slice(0,4).map((u,i) => {
+      const isClick = i % 2 === 0;
+      return `
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low border border-border-subtle/50 hover:border-primary/30 transition-colors cursor-pointer" onclick="openStatsModal('${u.short_code}')">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${isClick ? 'bg-primary/10 text-primary' : 'bg-tertiary/10 text-tertiary'}">
+            <span class="material-symbols-outlined text-[18px]">${isClick ? 'ads_click' : 'add_link'}</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-label-md font-bold truncate font-label-md">/${u.short_code}</p>
+            <p class="text-[11px] text-text-muted">${u.total_clicks} ${t('stat.totalclicks').toLowerCase()}</p>
+          </div>
+          <span class="text-[10px] text-text-muted font-label-sm flex-shrink-0">${u.total_clicks > 0 ? t('activity.active') : t('activity.new')}</span>
+        </div>`;
+    }).join('');
+  }
+
+  // ── MY LINKS ───────────────────────────────────────
+  async function loadMyLinks() {
+    const tbody = document.getElementById('links-tbody');
+    tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-10 text-center text-text-muted font-label-sm">${t('mylinks.loading')}</td></tr>`;
+    try {
+      const res = await apiCall(`${API}/urls?limit=100`);
+      allUrls = await res.json();
+      renderTable(allUrls);
+      const total  = allUrls.length;
+      const clicks = allUrls.reduce((s,u) => s + u.total_clicks, 0);
+      document.getElementById('table-count').textContent = t('mylinks.count', total);
+      document.getElementById('perf-text').textContent   = t('mylinks.perf.stat', clicks);
+    } catch {
+      tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-8 text-center text-error font-label-sm">${t('mylinks.error')}</td></tr>`;
+    }
+  }
+
+  function renderTable(urls) {
+    const tbody = document.getElementById('links-tbody');
+    if (!urls.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-text-muted font-label-sm">
+        <span class="material-symbols-outlined text-[40px] block mb-2 opacity-20">link_off</span>
+        ${t('mylinks.empty')}
+      </td></tr>`;
+      return;
+    }
+    tbody.innerHTML = urls.map((u,i) => `
+      <tr class="animate-row table-row-hover transition-all duration-300" style="animation-delay:${i*0.05}s">
+        <td class="px-6 py-5">
+          <span class="text-on-surface font-medium truncate max-w-[280px] text-body-md block">${escHtml(u.original_url)}</span>
+        </td>
+        <td class="px-6 py-5">
+          <div class="flex items-center gap-2 font-label-md text-label-md text-primary cursor-pointer hover:underline" onclick="copyShortLink('${u.short_code}', this)">
+            <span class="material-symbols-outlined text-[16px]">link</span>/${u.short_code}
+          </div>
+        </td>
+        <td class="px-6 py-5 text-text-muted font-label-sm">${formatDate(u.created_at)}</td>
+        <td class="px-6 py-5">
+          <span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-sm border border-primary/20">${u.total_clicks.toLocaleString()}</span>
+        </td>
+        <td class="px-6 py-5 text-right">
+          <div class="flex items-center justify-end gap-2">
+            <button class="p-2 text-text-muted hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="${t('result.viewstats')}" onclick="openStatsModal('${u.short_code}')">
+              <span class="material-symbols-outlined">analytics</span>
+            </button>
+            <button class="p-2 text-text-muted hover:text-error hover:bg-error/10 rounded-lg transition-all" title="${t('profile.danger.btn')}" onclick="deleteUrl('${u.short_code}')">
+              <span class="material-symbols-outlined">delete</span>
+            </button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  function copyShortLink(code, el) {
+    navigator.clipboard.writeText(`${API}/${code}`);
+    const orig = el.innerHTML;
+    el.innerHTML = `<span class="material-symbols-outlined text-[16px]" style="color:#4ade80">check_circle</span><span style="color:#4ade80">${t('table.copied')}</span>`;
+    setTimeout(() => el.innerHTML = orig, 1500);
+  }
+
+  async function deleteUrl(code) {
+    if (!confirm(t('confirm.delete', code))) return;
+    try {
+      await apiCall(`${API}/urls/${code}`, { method: 'DELETE' });
+      loadMyLinks();
+      loadDashboardData();
+    } catch(e) {
+      if (e.message !== t('session.expired')) alert(t('confirm.delete.error') + e.message);
+    }
+  }
+
+  document.getElementById('search-input').addEventListener('input', e => {
+    const term = e.target.value.toLowerCase();
+    renderTable(allUrls.filter(u =>
+      u.short_code.toLowerCase().includes(term) ||
+      u.original_url.toLowerCase().includes(term)
+    ));
+  });
+
+  // ── STATS MODAL ────────────────────────────────────
+  async function openStatsModal(code) {
+    document.getElementById('modal-code-title').textContent = `/${code}`;
+    document.getElementById('modal-body').innerHTML = `<div class="flex items-center justify-center py-8 text-text-muted font-label-sm">${t('loading')}</div>`;
+    const modal = document.getElementById('stats-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    try {
+      const res = await apiCall(`${API}/urls/${code}/stats`);
+      const s   = await res.json();
+      const locale = currentLang === 'es' ? 'es-ES' : 'en-US';
+      const createdAt = new Date(s.created_at).toLocaleString(locale);
+      const clicksHtml = !s.recent_clicks.length
+        ? `<p class="text-text-muted text-label-sm font-label-sm text-center py-4">${t('modal.stats.noclicks')}</p>`
+        : s.recent_clicks.map(c => `
+            <div class="flex items-center gap-3 py-3 border-b border-border-subtle/40 last:border-0">
+              <span class="material-symbols-outlined text-primary text-[16px]">mouse</span>
+              <span class="text-primary font-label-sm flex-shrink-0">${new Date(c.clicked_at).toLocaleString(locale)}</span>
+              <span class="text-text-muted text-[11px] truncate">${c.user_agent || '—'}</span>
+            </div>`).join('');
+      document.getElementById('modal-body').innerHTML = `
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-surface-container-low rounded-xl p-4 border border-border-subtle">
+            <p class="text-text-muted text-label-sm font-label-sm uppercase mb-2">${t('modal.stats.clicks')}</p>
+            <p class="text-headline-lg font-bold text-primary">${s.total_clicks}</p>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-4 border border-border-subtle">
+            <p class="text-text-muted text-label-sm font-label-sm uppercase mb-2">${t('modal.stats.created')}</p>
+            <p class="text-[11px] font-label-sm text-on-surface leading-tight">${createdAt}</p>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-4 border border-border-subtle">
+            <p class="text-text-muted text-label-sm font-label-sm uppercase mb-2">${t('modal.stats.status')}</p>
+            <p class="font-bold text-label-md font-label-md" style="color:${s.is_active ? '#4ade80' : '#f87171'}">${s.is_active ? t('modal.stats.active') : t('modal.stats.inactive')}</p>
+          </div>
+        </div>
+        <div class="bg-surface-container-low rounded-xl p-4 border border-border-subtle mb-6">
+          <p class="text-text-muted text-label-sm font-label-sm uppercase mb-2">${t('modal.stats.original')}</p>
+          <a href="${escHtml(s.original_url)}" target="_blank" class="text-primary hover:underline text-label-md font-label-md break-all">${escHtml(s.original_url)}</a>
+        </div>
+        <p class="text-text-muted text-label-sm font-label-sm uppercase mb-3">${t('modal.stats.recent', s.recent_clicks.length)}</p>
+        ${clicksHtml}`;
+    } catch(e) {
+      if (e.message !== t('session.expired'))
+        document.getElementById('modal-body').innerHTML = `<p class="text-error text-center py-4 font-label-sm">${t('modal.stats.error')}</p>`;
+    }
+  }
+
+  function closeStatsModal() {
+    const m = document.getElementById('stats-modal');
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+
+  document.getElementById('stats-modal').addEventListener('click', e => {
+    if (e.target === document.getElementById('stats-modal')) closeStatsModal();
+  });
+
+  // ── HELPERS ────────────────────────────────────────
+  function formatDate(iso) {
+    if (!iso) return '—';
+    const locale = currentLang === 'es' ? 'es-ES' : 'en-US';
+    return new Date(iso).toLocaleDateString(locale, {day:'numeric', month:'short', year:'numeric'});
+  }
+
+  function escHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  document.getElementById('long-url').addEventListener('keydown', e => { if (e.key === 'Enter') shortenUrl(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStatsModal(); });
+
+  document.addEventListener('mousemove', e => {
+    const mesh = document.querySelector('.bg-mesh');
+    if (!mesh) return;
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    mesh.style.background = `
+      radial-gradient(circle at ${20+x*10}% ${30+y*10}%, rgba(139,92,246,0.05) 0%, transparent 40%),
+      radial-gradient(circle at ${80-x*10}% ${70-y*10}%, rgba(139,92,246,0.03) 0%, transparent 40%)`;
+  });
+
+  // ── PERFIL ─────────────────────────────────────────
+  let profileData = null;
+
+  async function loadProfile() {
+    try {
+      const [meRes, urlsRes] = await Promise.all([
+        apiCall(`${API}/auth/me`),
+        apiCall(`${API}/urls?limit=100`),
+      ]);
+      profileData = await meRes.json();
+      const urls  = await urlsRes.json();
+
+      const locale = currentLang === 'es' ? 'es-ES' : 'en-US';
+
+      // Avatar: iniciales del username o email
+      const display = profileData.username || profileData.email;
+      const initials = display.slice(0, 2).toUpperCase();
+      document.getElementById('profile-avatar').textContent = initials;
+      document.getElementById('profile-username-display').textContent =
+        profileData.username ? `@${profileData.username}` : '(sin username)';
+      document.getElementById('profile-email-display').textContent = profileData.email;
+      document.getElementById('profile-since').textContent =
+        new Date(profileData.created_at).toLocaleDateString(locale, {day:'numeric', month:'long', year:'numeric'});
+      document.getElementById('profile-id').textContent = `#${profileData.id}`;
+
+      // Rellenar campo editable con username actual
+      document.getElementById('edit-username').value = profileData.username || '';
+
+      // Stats
+      const totalClicks = urls.reduce((s,u) => s + u.total_clicks, 0);
+      document.getElementById('profile-stat-links').textContent = urls.length;
+      document.getElementById('profile-stat-clicks').textContent = totalClicks.toLocaleString();
+
+      const topLink = urls.reduce((b,u) => u.total_clicks > (b?.total_clicks ?? -1) ? u : b, null);
+      if (topLink && topLink.total_clicks > 0) {
+        document.getElementById('profile-top-link-wrap').classList.remove('hidden');
+        document.getElementById('profile-top-link').textContent = `/${topLink.short_code} — ${topLink.total_clicks} ${t('stat.totalclicks').toLowerCase()}`;
+      }
+    } catch(e) {
+      if (e.message !== t('session.expired')) console.error('Error cargando perfil:', e);
+    }
+  }
+
+  async function updateProfile() {
+    const username = document.getElementById('edit-username').value.trim();
+    const errEl  = document.getElementById('profile-edit-error');
+    const okEl   = document.getElementById('profile-edit-success');
+    const btn    = document.getElementById('profile-edit-btn');
+    errEl.classList.add('hidden'); okEl.classList.add('hidden');
+
+    if (!username) { errEl.textContent = t('val.username.empty'); errEl.classList.remove('hidden'); return; }
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+      errEl.textContent = t('val.username.format');
+      errEl.classList.remove('hidden'); return;
+    }
+
+    btn.disabled = true; btn.textContent = t('profile.edit.save.loading');
+    try {
+      const res  = await apiCall(`${API}/auth/me`, { method: 'PATCH', body: JSON.stringify({ username }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Error al guardar');
+      profileData = data;
+      localStorage.setItem('user_display', `@${data.username}`);
+      document.getElementById('user-email-display').textContent = `@${data.username}`;
+      okEl.textContent = t('profile.edit.success');
+      okEl.classList.remove('hidden');
+      loadProfile();
+    } catch(e) {
+      errEl.textContent = e.message;
+      errEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false; btn.textContent = t('profile.edit.save');
+    }
+  }
+
+  async function changePassword() {
+    const current = document.getElementById('pwd-current').value;
+    const newPwd  = document.getElementById('pwd-new').value;
+    const confirm = document.getElementById('pwd-confirm').value;
+    const errEl   = document.getElementById('pwd-change-error');
+    const okEl    = document.getElementById('pwd-change-success');
+    const btn     = document.getElementById('pwd-change-btn');
+    errEl.classList.add('hidden'); okEl.classList.add('hidden');
+
+    if (!current) { errEl.textContent = t('val.password.current'); errEl.classList.remove('hidden'); return; }
+    const pwdErr = validatePassword(newPwd);
+    if (pwdErr) { errEl.textContent = pwdErr; errEl.classList.remove('hidden'); return; }
+    if (newPwd !== confirm) { errEl.textContent = t('val.password.match'); errEl.classList.remove('hidden'); return; }
+
+    btn.disabled = true; btn.textContent = t('profile.pwd.btn.loading');
+    try {
+      const res  = await apiCall(`${API}/auth/me`, {
+        method: 'PATCH',
+        body: JSON.stringify({ current_password: current, new_password: newPwd, confirm_new_password: confirm })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Error al cambiar contraseña');
+      okEl.textContent = t('profile.pwd.success');
+      okEl.classList.remove('hidden');
+      document.getElementById('pwd-current').value = '';
+      document.getElementById('pwd-new').value = '';
+      document.getElementById('pwd-confirm').value = '';
+    } catch(e) {
+      errEl.textContent = e.message;
+      errEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false; btn.textContent = t('profile.pwd.btn');
+    }
+  }
+
+  // ── INIT ───────────────────────────────────────────
+  checkStatus();
+  setInterval(checkStatus, 15000);
+  if (getToken()) {
+    hideAuthModal();
+    loadDashboardData();
+  } else {
+    showAuthModal();
+  }
+  if (getUserDisplay()) {
+    document.getElementById('user-email-display').textContent = getUserDisplay();
+  }
+  applyI18n();
+</script>
+</body>
+</html>
