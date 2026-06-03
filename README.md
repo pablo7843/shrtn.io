@@ -150,17 +150,30 @@ La documentación interactiva de la API en:
 
 ```
 acortador-urls/
-├── main.py          # Punto de entrada FastAPI, middlewares, lifespan
-├── router.py        # Endpoints: /auth/* y /urls/*
-├── models.py        # Modelos SQLAlchemy (User, URL, Click)
-├── schemas.py       # Schemas Pydantic con validaciones
-├── crud.py          # Lógica de acceso a datos
-├── auth.py          # JWT: creación, verificación, get_current_user
-├── security.py      # Instancia de slowapi rate limiter
-├── database.py      # Configuración de SQLAlchemy y sesión
+├── main.py              # Punto de entrada FastAPI, middlewares, lifespan
+├── router.py            # Endpoints: /auth/* y /urls/*
+├── models.py            # Modelos SQLAlchemy (User, URL, Click)
+├── schemas.py           # Schemas Pydantic con validaciones
+├── crud.py              # Lógica de acceso a datos
+├── auth.py              # JWT: creación, verificación, get_current_user
+├── security.py          # Instancia de slowapi rate limiter
+├── database.py          # Configuración de SQLAlchemy y sesión
 ├── requirements.txt
 ├── static/
-│   └── index.html   # SPA completa (dashboard + my links + profile)
+│   ├── index.html       # Estructura HTML de la SPA
+│   ├── css/
+│   │   └── styles.css   # Estilos personalizados (glassmorphism, animaciones)
+│   └── js/
+│       ├── tailwind.config.js  # Tema y tokens del design system
+│       ├── config.js    # Constantes globales y estado compartido
+│       ├── i18n.js      # Traducciones ES/EN + t(), applyI18n(), setLanguage()
+│       ├── api.js       # apiCall() con Bearer token + getToken()
+│       ├── auth.js      # Login, registro, logout, validaciones de formulario
+│       ├── dashboard.js # Carga de datos, gráfico de tráfico, actividad reciente
+│       ├── mylinks.js   # Tabla de links, búsqueda, eliminar
+│       ├── profile.js   # Perfil, editar username, cambiar contraseña
+│       ├── modal.js     # Modal de estadísticas por link
+│       └── app.js       # Navegación entre vistas, acortar URL, init
 └── .gitignore
 ```
 
