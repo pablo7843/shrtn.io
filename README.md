@@ -1,3 +1,7 @@
+<div align="center">
+<a href="https://pcliment.is-a.dev/"><img src=".github/banner.svg" alt="shrtn.io: una URL larga se acorta sobre un grafico de trafico animado" width="100%"></a>
+</div>
+
 # 🔗 SHRTN.io
 
 ### `> URL_SHORTENER_SYSTEM_INITIALIZED`
@@ -7,11 +11,11 @@
 [![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Status](https://img.shields.io/badge/Status-Live-00FF41?style=for-the-badge)](https://github.com/pablo7843/acortador-urls)
+[![Self-hosted](https://img.shields.io/badge/Deploy-Self--hosted-00FF41?style=for-the-badge)](https://github.com/pablo7843/shrtn.io)
 
 **Acortador de URLs full-stack con sistema de usuarios, autenticación JWT, gráficos de tráfico en tiempo real y soporte bilingüe ES/EN. Construido con FastAPI y Vanilla JS.**
 
-[🐛 Reportar Bug](https://github.com/pablo7843/acortador-urls/issues) · [💡 Solicitar Feature](https://github.com/pablo7843/acortador-urls/issues)
+[🐛 Reportar Bug](https://github.com/pablo7843/shrtn.io/issues) · [💡 Solicitar Feature](https://github.com/pablo7843/shrtn.io/issues)
 
 ---
 
@@ -119,8 +123,8 @@ SQLite (urls.db)
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/pablo7843/acortador-urls.git
-cd acortador-urls
+git clone https://github.com/pablo7843/shrtn.io.git
+cd shrtn.io
 
 # 2. Crear entorno virtual e instalar dependencias
 python -m venv venv
@@ -149,7 +153,7 @@ La documentación interactiva de la API en:
 ## 📂 Estructura del Proyecto
 
 ```
-acortador-urls/
+shrtn.io/
 ├── main.py              # Punto de entrada FastAPI, middlewares, lifespan
 ├── router.py            # Endpoints: /auth/* y /urls/*
 ├── models.py            # Modelos SQLAlchemy (User, URL, Click)
@@ -222,7 +226,7 @@ acortador-urls/
 
 **Pablo Climent**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=flat-square&logo=vercel&logoColor=00ff41)](https://portfolio-pablo-five.vercel.app/es/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=flat-square&logo=vercel&logoColor=00ff41)](https://pcliment.is-a.dev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pabloclimentsanfelix)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/pablo7843)
 
