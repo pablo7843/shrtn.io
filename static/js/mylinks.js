@@ -36,7 +36,7 @@ function renderTable(urls) {
       </td>
       <td class="px-6 py-5 text-text-muted font-label-sm">${formatDate(u.created_at)}</td>
       <td class="px-6 py-5">
-        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-sm border border-primary/20">${u.total_clicks.toLocaleString()}</span>
+        <span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-sm border border-primary/20">${u.total_clicks.toLocaleString(currentLang)}</span>
       </td>
       <td class="px-6 py-5 text-right">
         <div class="flex items-center justify-end gap-2">

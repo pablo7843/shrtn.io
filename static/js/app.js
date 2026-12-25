@@ -67,7 +67,7 @@ async function shortenUrl() {
   try {
     const res  = await apiCall(`${API}/urls`, { method: 'POST', body: JSON.stringify(body) });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || `Error ${res.status}`);
+    if (!res.ok) throw new Error(errorText(res, data));
 
     const shortUrl = `${API}/${data.short_code}`;
     const link = document.getElementById('short-url-text');

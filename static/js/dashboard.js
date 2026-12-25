@@ -7,7 +7,7 @@ async function loadDashboardData() {
     const clicks = allUrls.reduce((s,u) => s + u.total_clicks, 0);
     const top    = allUrls.reduce((b,u) => u.total_clicks > (b?.total_clicks ?? -1) ? u : b, null);
     document.getElementById('stat-total').textContent  = total;
-    document.getElementById('stat-clicks').textContent = clicks.toLocaleString();
+    document.getElementById('stat-clicks').textContent = clicks.toLocaleString(currentLang);
     document.getElementById('stat-top').textContent    = top ? `/${top.short_code}` : '—';
     renderTrafficChart(allUrls);
     renderRecentActivity(allUrls);
