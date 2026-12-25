@@ -1,16 +1,17 @@
 ﻿// ── I18N ───────────────────────────────────────────
-let currentLang = localStorage.getItem('lang') || 'es';
+// El último elegido o, si no, el del navegador.
+let currentLang = localStorage.getItem('lang') || (navigator.language.startsWith('es') ? 'es' : 'en');
 
 const TR = {
   es: {
     // Nav
     'nav.dashboard': 'Dashboard',
-    'nav.mylinks': 'My Links',
+    'nav.mylinks': 'Mis links',
     'nav.profile': 'Perfil',
     'nav.logout': 'Salir',
-    'nav.newlink': 'New Link',
-    'nav.api.live': 'API LIVE',
-    'nav.api.offline': 'API OFFLINE',
+    'nav.newlink': 'Nuevo link',
+    'nav.api.live': 'API EN LÍNEA',
+    'nav.api.offline': 'API CAÍDA',
     'nav.api.connecting': 'CONECTANDO...',
 
     // Auth modal
@@ -69,11 +70,11 @@ const TR = {
     'activity.new': 'nuevo',
 
     // My Links
-    'mylinks.title': 'My Links',
+    'mylinks.title': 'Mis links',
     'mylinks.subtitle': 'Gestiona y analiza tus URLs acortadas de alto rendimiento.',
     'mylinks.search': 'Filtrar por nombre o keyword...',
     'mylinks.th.original': 'URL original',
-    'mylinks.th.code': 'Short Code',
+    'mylinks.th.code': 'Código',
     'mylinks.th.created': 'Creada',
     'mylinks.th.clicks': 'Clics',
     'mylinks.th.actions': 'Acciones',
@@ -81,7 +82,7 @@ const TR = {
     'mylinks.loading': 'Cargando...',
     'mylinks.error': '✗ No se pudo conectar con la API',
     'mylinks.count': (n) => `${n} links activos`,
-    'mylinks.perf.stat': (n) => `Tus links acumulan ${n.toLocaleString()} clics en total.`,
+    'mylinks.perf.stat': (n) => `Tus links acumulan ${n.toLocaleString(currentLang)} clics en total.`,
     'mylinks.refresh': 'Actualizar',
     'mylinks.api.title': 'Developer API',
     'mylinks.api.desc': 'Integra el servicio directamente en tus aplicaciones con nuestra API REST.',
@@ -160,6 +161,11 @@ const TR = {
 
     // Generic
     'loading': 'Cargando...',
+    'error.login': 'Error al iniciar sesión',
+    'error.register': 'Error al crear cuenta',
+    'error.save': 'Error al guardar',
+    'error.password': 'Error al cambiar contraseña',
+    'error.rate': 'Demasiadas peticiones. Espera un momento.',
   },
   en: {
     // Nav
@@ -240,7 +246,7 @@ const TR = {
     'mylinks.loading': 'Loading...',
     'mylinks.error': '✗ Could not connect to the API',
     'mylinks.count': (n) => `${n} active links`,
-    'mylinks.perf.stat': (n) => `Your links have accumulated ${n.toLocaleString()} clicks in total.`,
+    'mylinks.perf.stat': (n) => `Your links have accumulated ${n.toLocaleString(currentLang)} clicks in total.`,
     'mylinks.refresh': 'Refresh',
     'mylinks.api.title': 'Developer API',
     'mylinks.api.desc': 'Integrate the service directly into your applications with our REST API.',
@@ -319,6 +325,11 @@ const TR = {
 
     // Generic
     'loading': 'Loading...',
+    'error.login': 'Could not sign in',
+    'error.register': 'Could not create the account',
+    'error.save': 'Could not save',
+    'error.password': 'Could not change the password',
+    'error.rate': 'Too many requests. Wait a moment.',
   }
 };
 

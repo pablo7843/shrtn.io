@@ -29,7 +29,7 @@ async function loadProfile() {
     // Stats
     const totalClicks = urls.reduce((s,u) => s + u.total_clicks, 0);
     document.getElementById('profile-stat-links').textContent = urls.length;
-    document.getElementById('profile-stat-clicks').textContent = totalClicks.toLocaleString();
+    document.getElementById('profile-stat-clicks').textContent = totalClicks.toLocaleString(currentLang);
 
     const topLink = urls.reduce((b,u) => u.total_clicks > (b?.total_clicks ?? -1) ? u : b, null);
     if (topLink && topLink.total_clicks > 0) {
@@ -58,7 +58,7 @@ async function updateProfile() {
   try {
     const res  = await apiCall(`${API}/auth/me`, { method: 'PATCH', body: JSON.stringify({ username }) });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || 'Error al guardar');
+    if (!res.ok) throw new Error(errorText(res, data, t('error.save')));
     profileData = data;
     localStorage.setItem('user_display', `@${data.username}`);
     document.getElementById('user-email-display').textContent = `@${data.username}`;
@@ -94,7 +94,7 @@ async function changePassword() {
       body: JSON.stringify({ current_password: current, new_password: newPwd, confirm_new_password: confirm })
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || 'Error al cambiar contraseña');
+    if (!res.ok) throw new Error(errorText(res, data, t('error.password')));
     okEl.textContent = t('profile.pwd.success');
     okEl.classList.remove('hidden');
     document.getElementById('pwd-current').value = '';

@@ -99,11 +99,11 @@ async function doLogin() {
   try {
     const res  = await fetch(`${API}/auth/login`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Accept-Language': currentLang },
       body: JSON.stringify({ email, password })
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || 'Error al iniciar sesión');
+    if (!res.ok) throw new Error(errorText(res, data, t('error.login')));
     localStorage.setItem('token', data.access_token);
     localStorage.setItem('user_display', email);
     hideAuthModal();
@@ -140,11 +140,11 @@ async function doRegister() {
   try {
     const res  = await fetch(`${API}/auth/register`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Accept-Language': currentLang },
       body: JSON.stringify({ username, email, password, confirm_password: confirm })
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || 'Error al crear cuenta');
+    if (!res.ok) throw new Error(errorText(res, data, t('error.register')));
     localStorage.setItem('token', data.access_token);
     localStorage.setItem('user_display', `@${username}`);
     hideAuthModal();

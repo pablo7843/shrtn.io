@@ -1,7 +1,8 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -11,6 +12,7 @@ from sqlalchemy import text
 
 import models
 from database import engine
+from i18n import http_error, validation_error
 from router import router
 from security import limiter
 
@@ -40,7 +42,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="SHRTN.io",
-    description="Acortador de URLs con autenticación por usuarios.",
+    description="URL shortener with user accounts · Acortador de URLs con autenticación por usuarios.",
     version="2.1.0",
     lifespan=lifespan,
 )
@@ -48,6 +50,10 @@ app = FastAPI(
 # ── RATE LIMITER ──────────────────────────────────────────
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+# ── IDIOMA DE LOS ERRORES ─────────────────────────────────
+app.add_exception_handler(HTTPException, http_error)
+app.add_exception_handler(RequestValidationError, validation_error)
 
 # ── CORS ──────────────────────────────────────────────────
 # En producción: reemplaza ["*"] con el dominio real de tu frontend.

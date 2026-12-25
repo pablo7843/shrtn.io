@@ -1,6 +1,8 @@
 <div align="center">
-<a href="https://pcliment.is-a.dev/"><img src=".github/banner.svg" alt="shrtn.io: una URL larga se acorta sobre un grafico de trafico animado" width="100%"></a>
+<a href="https://pcliment.is-a.dev/"><img src=".github/banner.svg" alt="shrtn.io: a long URL gets shorter over an animated traffic chart" width="100%"></a>
 </div>
+
+**English** · [Español](README.es.md)
 
 # 🔗 SHRTN.io
 
@@ -13,72 +15,72 @@
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Self-hosted](https://img.shields.io/badge/Deploy-Self--hosted-00FF41?style=for-the-badge)](https://github.com/pablo7843/shrtn.io)
 
-**Acortador de URLs full-stack con sistema de usuarios, autenticación JWT, gráficos de tráfico en tiempo real y soporte bilingüe ES/EN. Construido con FastAPI y Vanilla JS.**
+**Full-stack URL shortener with user accounts, JWT authentication, live traffic charts and English/Spanish support. Built with FastAPI and vanilla JS.**
 
-[🐛 Reportar Bug](https://github.com/pablo7843/shrtn.io/issues) · [💡 Solicitar Feature](https://github.com/pablo7843/shrtn.io/issues)
+[🐛 Report a bug](https://github.com/pablo7843/shrtn.io/issues) · [💡 Request a feature](https://github.com/pablo7843/shrtn.io/issues)
 
 ---
 
-## 📋 Tabla de Contenidos
+## 📋 Table of contents
 
-- [Descripción](#-descripción)
-- [Características](#-características)
-- [Stack Tecnológico](#-stack-tecnológico)
-- [Arquitectura](#-arquitectura)
-- [Seguridad](#-seguridad)
-- [Instalación](#-instalación)
-- [Estructura del Proyecto](#-estructura-del-proyecto)
-- [Endpoints de la API](#-endpoints-de-la-api)
+- [Description](#-description)
+- [Features](#-features)
+- [Tech stack](#-tech-stack)
+- [Architecture](#-architecture)
+- [Security](#-security)
+- [Installation](#-installation)
+- [Project structure](#-project-structure)
+- [API endpoints](#-api-endpoints)
 - [Roadmap](#-roadmap)
-- [Autor](#-autor)
+- [Author](#-author)
 
 ---
 
-## 📖 Descripción
+## 📖 Description
 
-SHRTN.io es una aplicación web full-stack que permite acortar URLs con gestión de usuarios completamente aislada. Cada usuario ve y gestiona únicamente sus propios links, con estadísticas de clics detalladas por visita.
+SHRTN.io is a full-stack web application for shortening URLs, with fully isolated user accounts. Each user sees and manages only their own links, with detailed click statistics for every visit.
 
-El proyecto destaca por su enfoque en seguridad (rate limiting, bcrypt + pre-hash SHA-256, JWT, security headers), su gráfico de tráfico interactivo con animaciones CSS puras, y una interfaz glassmorphic bilingüe construida sin frameworks de frontend.
-
----
-
-## ✨ Características
-
-- **Autenticación completa** — Registro con username + email + contraseña, login con JWT, sesión persistente.
-- **Links privados por usuario** — Cada cuenta gestiona su propio espacio aislado de URLs.
-- **Dashboard en tiempo real** — Gráfico de barras animado con eje Y, líneas de referencia y glow en el top link.
-- **Estadísticas por link** — Clics totales, fecha de creación, estado activo/inactivo, historial de las últimas 10 visitas con user agent.
-- **Códigos personalizados** — El usuario puede definir su propio alias al crear un link.
-- **Página de perfil** — Edición de username, cambio de contraseña con validación doble.
-- **Bilingüe ES / EN** — Sistema i18n completo con `localStorage`, sin recarga de página.
-- **Redirect público** — Los links acortados funcionan sin autenticación para cualquier visitante.
+The project stands out for its focus on security (rate limiting, bcrypt + SHA-256 pre-hash, JWT, security headers), its interactive traffic chart with pure CSS animations, and a bilingual glassmorphic interface built without frontend frameworks.
 
 ---
 
-## 🛠️ Stack Tecnológico
+## ✨ Features
 
-| Capa | Tecnología | Uso |
-|------|-----------|-----|
-| **Backend** | FastAPI (Python) | API REST + documentación Swagger/ReDoc automática |
-| **ORM** | SQLAlchemy 2.0 | Modelos y consultas a base de datos |
-| **Base de datos** | SQLite | Persistencia local de usuarios, URLs y clics |
-| **Autenticación** | python-jose (JWT) | Tokens firmados con expiración de 7 días |
-| **Hashing** | bcrypt + SHA-256 | Pre-hash para evitar el límite de 72 bytes de bcrypt |
-| **Rate limiting** | slowapi | Límites por IP en endpoints críticos |
-| **Frontend** | Vanilla JS + Tailwind CSS | SPA sin frameworks, 3 vistas con sistema i18n |
-| **Iconos** | Material Symbols | Iconografía de Google |
-| **Fuentes** | Geist + JetBrains Mono | Tipografía técnica y de código |
+- **Full authentication** — Sign-up with username + email + password, JWT login, persistent session.
+- **Private links per user** — Each account manages its own isolated space of URLs.
+- **Live dashboard** — Animated bar chart with a Y axis, reference lines and a glow on the top link.
+- **Statistics per link** — Total clicks, creation date, active/inactive status, and the last 10 visits with their user agent.
+- **Custom codes** — Users can choose their own alias when creating a link.
+- **Profile page** — Change your username, and your password with double validation.
+- **Bilingual EN / ES** — Starts in the browser's language and switches without reloading the page. API errors also come in the language of the `Accept-Language` header.
+- **Public redirect** — Shortened links work without authentication for any visitor.
 
 ---
 
-## 🏗️ Arquitectura
+## 🛠️ Tech stack
+
+| Layer | Technology | Use |
+|-------|-----------|-----|
+| **Backend** | FastAPI (Python) | REST API + automatic Swagger/ReDoc documentation |
+| **ORM** | SQLAlchemy 2.0 | Models and database queries |
+| **Database** | SQLite | Local storage of users, URLs and clicks |
+| **Authentication** | python-jose (JWT) | Signed tokens that expire after 7 days |
+| **Hashing** | bcrypt + SHA-256 | Pre-hash to avoid bcrypt's 72-byte limit |
+| **Rate limiting** | slowapi | Limits per IP on critical endpoints |
+| **Frontend** | Vanilla JS + Tailwind CSS | SPA without frameworks, 3 views with an i18n system |
+| **Icons** | Material Symbols | Google's icon set |
+| **Fonts** | Geist + JetBrains Mono | Technical and code typography |
+
+---
+
+## 🏗️ Architecture
 
 ```
-Browser — Vanilla JS (SPA, 3 vistas)
+Browser — Vanilla JS (SPA, 3 views)
         │
-        ├── Dashboard ──► Gráfico de tráfico + Actividad reciente
-        ├── My Links  ──► Tabla con búsqueda + Stats modal
-        └── Profile   ──► Editar cuenta + Cambiar contraseña
+        ├── Dashboard ──► Traffic chart + recent activity
+        ├── My Links  ──► Table with search + stats modal
+        └── Profile   ──► Edit account + change password
                 │
          Authorization: Bearer <JWT>
                 │
@@ -98,131 +100,135 @@ SQLite (urls.db)
 
 ---
 
-## 🔒 Seguridad
+## 🔒 Security
 
-| Medida | Implementación |
-|--------|---------------|
-| **Hashing de contraseñas** | bcrypt con pre-hash SHA-256 (evita límite de 72 bytes) |
-| **Autenticación** | JWT firmado con HS256, expiración configurable via `SECRET_KEY` |
-| **Rate limiting** | Login: 10/min · Registro: 5/min · Crear URL: 30/min · Redirect: 60/min |
-| **SQL Injection** | SQLAlchemy ORM — nunca SQL directo con input de usuario |
-| **XSS** | `escHtml()` en todo el contenido dinámico del frontend |
+| Measure | Implementation |
+|---------|---------------|
+| **Password hashing** | bcrypt with a SHA-256 pre-hash (avoids the 72-byte limit) |
+| **Authentication** | JWT signed with HS256, with the key set through `SECRET_KEY` |
+| **Rate limiting** | Login: 10/min · Sign-up: 5/min · Create URL: 30/min · Redirect: 60/min |
+| **SQL Injection** | SQLAlchemy ORM — never direct SQL with user input |
+| **XSS** | `escHtml()` on all dynamic frontend content |
 | **Security headers** | `X-Content-Type-Options`, `X-Frame-Options: DENY`, `X-XSS-Protection`, `Referrer-Policy`, `Permissions-Policy` |
-| **Validación** | Pydantic en backend + validación cliente en frontend (doble capa) |
-| **Datos externos** | `user_agent` y `referer` truncados a 512/2048 chars al guardar |
+| **Validation** | Pydantic on the backend + client-side validation on the frontend (two layers) |
+| **External data** | `user_agent` and `referer` trimmed to 512/2048 characters when stored |
 
 ---
 
-## 🚀 Instalación
+## 🚀 Installation
 
-### Prerrequisitos
+### Requirements
 
 - Python 3.11+
 
-### Pasos
+### Steps
 
 ```bash
-# 1. Clonar el repositorio
+# 1. Clone the repository
 git clone https://github.com/pablo7843/shrtn.io.git
 cd shrtn.io
 
-# 2. Crear entorno virtual e instalar dependencias
+# 2. Create a virtual environment and install the dependencies
 python -m venv venv
 source venv/bin/activate      # Linux / macOS
 venv\Scripts\activate         # Windows
 
 pip install -r requirements.txt
 
-# 3. (Opcional) Configurar la clave secreta para JWT
-# Por defecto usa una clave de desarrollo. En producción:
-export SECRET_KEY="tu_clave_secreta_aqui"   # Linux / macOS
-$env:SECRET_KEY="tu_clave_secreta_aqui"     # Windows PowerShell
+# 3. (Optional) Set the secret key for JWT
+# It uses a development key by default. In production:
+export SECRET_KEY="your_secret_key_here"   # Linux / macOS
+$env:SECRET_KEY="your_secret_key_here"     # Windows PowerShell
 
-# 4. Lanzar el servidor
+# 4. Start the server
 uvicorn main:app --reload --port 8000
 ```
 
-La app estará disponible en `http://127.0.0.1:8000`
+The app will be available at `http://127.0.0.1:8000`
 
-La documentación interactiva de la API en:
+The interactive API documentation is at:
 - Swagger UI → `http://127.0.0.1:8000/docs`
 - ReDoc → `http://127.0.0.1:8000/redoc`
 
+The language tests run with `python -m unittest` (they also need `httpx`).
+
 ---
 
-## 📂 Estructura del Proyecto
+## 📂 Project structure
 
 ```
 shrtn.io/
-├── main.py              # Punto de entrada FastAPI, middlewares, lifespan
-├── router.py            # Endpoints: /auth/* y /urls/*
-├── models.py            # Modelos SQLAlchemy (User, URL, Click)
-├── schemas.py           # Schemas Pydantic con validaciones
-├── crud.py              # Lógica de acceso a datos
-├── auth.py              # JWT: creación, verificación, get_current_user
-├── security.py          # Instancia de slowapi rate limiter
-├── database.py          # Configuración de SQLAlchemy y sesión
+├── main.py              # FastAPI entry point, middlewares, lifespan
+├── router.py            # Endpoints: /auth/* and /urls/*
+├── models.py            # SQLAlchemy models (User, URL, Click)
+├── schemas.py           # Pydantic schemas with validation
+├── crud.py              # Data access logic
+├── auth.py              # JWT: creation, verification, get_current_user
+├── i18n.py              # API errors in English or Spanish
+├── test_i18n.py         # Tests for the language of the errors
+├── security.py          # slowapi rate limiter instance
+├── database.py          # SQLAlchemy and session setup
 ├── requirements.txt
 ├── static/
-│   ├── index.html       # Estructura HTML de la SPA
+│   ├── index.html       # HTML structure of the SPA
 │   ├── css/
-│   │   └── styles.css   # Estilos personalizados (glassmorphism, animaciones)
+│   │   └── styles.css   # Custom styles (glassmorphism, animations)
 │   └── js/
-│       ├── tailwind.config.js  # Tema y tokens del design system
-│       ├── config.js    # Constantes globales y estado compartido
-│       ├── i18n.js      # Traducciones ES/EN + t(), applyI18n(), setLanguage()
-│       ├── api.js       # apiCall() con Bearer token + getToken()
-│       ├── auth.js      # Login, registro, logout, validaciones de formulario
-│       ├── dashboard.js # Carga de datos, gráfico de tráfico, actividad reciente
-│       ├── mylinks.js   # Tabla de links, búsqueda, eliminar
-│       ├── profile.js   # Perfil, editar username, cambiar contraseña
-│       ├── modal.js     # Modal de estadísticas por link
-│       └── app.js       # Navegación entre vistas, acortar URL, init
+│       ├── tailwind.config.js  # Theme and design system tokens
+│       ├── config.js    # Global constants and shared state
+│       ├── i18n.js      # ES/EN translations + t(), applyI18n(), setLanguage()
+│       ├── api.js       # apiCall() with Bearer token + getToken()
+│       ├── auth.js      # Login, sign-up, logout, form validation
+│       ├── dashboard.js # Data loading, traffic chart, recent activity
+│       ├── mylinks.js   # Link table, search, delete
+│       ├── profile.js   # Profile, change username and password
+│       ├── modal.js     # Statistics modal for each link
+│       └── app.js       # Navigation between views, shorten URL, init
 └── .gitignore
 ```
 
 ---
 
-## 📡 Endpoints de la API
+## 📡 API endpoints
 
-### Autenticación
+### Authentication
 
-| Método | Endpoint | Descripción | Auth |
+| Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| `POST` | `/auth/register` | Crear cuenta | ❌ |
-| `POST` | `/auth/login` | Iniciar sesión, devuelve JWT | ❌ |
-| `GET` | `/auth/me` | Datos del usuario actual | ✅ |
-| `PATCH` | `/auth/me` | Actualizar username o contraseña | ✅ |
+| `POST` | `/auth/register` | Create an account | ❌ |
+| `POST` | `/auth/login` | Log in, returns a JWT | ❌ |
+| `GET` | `/auth/me` | Data of the current user | ✅ |
+| `PATCH` | `/auth/me` | Update username or password | ✅ |
 
 ### URLs
 
-| Método | Endpoint | Descripción | Auth |
+| Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| `POST` | `/urls` | Crear URL acortada | ✅ |
-| `GET` | `/urls` | Listar mis URLs | ✅ |
-| `GET` | `/urls/{code}/stats` | Estadísticas de un link | ✅ |
-| `DELETE` | `/urls/{code}` | Desactivar un link | ✅ |
-| `GET` | `/{code}` | Redirigir (público) | ❌ |
+| `POST` | `/urls` | Create a short URL | ✅ |
+| `GET` | `/urls` | List my URLs | ✅ |
+| `GET` | `/urls/{code}/stats` | Statistics of a link | ✅ |
+| `DELETE` | `/urls/{code}` | Deactivate a link | ✅ |
+| `GET` | `/{code}` | Redirect (public) | ❌ |
 
 ---
 
 ## 📡 Roadmap
 
-- ✅ Autenticación JWT con registro y login
-- ✅ Acortado de URLs con código personalizado
-- ✅ Dashboard con gráfico de tráfico animado
-- ✅ Estadísticas por link con historial de clics
-- ✅ Perfil de usuario con edición de cuenta
-- ✅ Rate limiting y security headers
-- ✅ Internacionalización ES / EN
-- ⬜ Expiración configurable de links
-- ⬜ QR code generado para cada link
-- ⬜ Exportar estadísticas a CSV
-- ⬜ Deploy en producción (Railway / Fly.io)
+- ✅ JWT authentication with sign-up and login
+- ✅ URL shortening with custom codes
+- ✅ Dashboard with an animated traffic chart
+- ✅ Statistics per link with click history
+- ✅ User profile with account editing
+- ✅ Rate limiting and security headers
+- ✅ Internationalization EN / ES
+- ⬜ Configurable link expiry
+- ⬜ QR code generated for each link
+- ⬜ Export statistics to CSV
+- ⬜ Production deployment (Railway / Fly.io)
 
 ---
 
-## 👤 Autor
+## 👤 Author
 
 **Pablo Climent**
 
