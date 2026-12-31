@@ -1,5 +1,5 @@
 <div align="center">
-<a href="https://pcliment.is-a.dev/"><img src=".github/banner.svg" alt="shrtn.io: una URL larga se acorta sobre un grafico de trafico animado" width="100%"></a>
+<a href="https://pcliment.is-a.dev/es/"><img src=".github/banner.svg" alt="shrtn.io: una URL larga se acorta sobre un grafico de trafico animado" width="100%"></a>
 </div>
 
 [English](README.md) · **Español**
@@ -232,7 +232,7 @@ shrtn.io/
 
 **Pablo Climent**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=flat-square&logo=vercel&logoColor=00ff41)](https://pcliment.is-a.dev/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=flat-square&logo=vercel&logoColor=00ff41)](https://pcliment.is-a.dev/es/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pabloclimentsanfelix)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/pablo7843)
 
